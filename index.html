@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金牌导购员·湘西特产超市 · 第13版</title>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="icon" href="data:,">
+</head>
+<body><div id="storageNote" role="alert" hidden></div>
+
+<!-- ============ 开始页（上岗页） ============ -->
+<section id="startScreen" class="screen start-screen">
+  <div class="landing">
+    <header class="mast"><div><small>四年级数学　/　乘法模型　·　第 13 版</small><h1>湘西特产超市</h1></div>
+    <button id="board" class="ghost">教师学情看板 ↗</button></header>
+    <main class="welcome"><div class="welcomeLeft">
+      <div class="shopArt"><img fetchpriority="high" src="assets/start-onboard-four-guides-v1.webp" alt="湘西特产超市的四位小导购员和锦鸡伯伯"><span>金牌导购员　·　准备上岗</span></div>
+          <div class="group-pick" role="radiogroup" aria-label="选择匿名小组">
+      <span class="group-label">匿名小组</span>
+      <button type="button" class="group-btn" data-group="A" role="radio" aria-checked="false">A</button>
+      <button type="button" class="group-btn" data-group="B" role="radio" aria-checked="false">B</button>
+      <button type="button" class="group-btn" data-group="C" role="radio" aria-checked="false">C</button>
+      <button type="button" class="group-btn" data-group="D" role="radio" aria-checked="false">D</button><button type="button" class="group-btn" data-group="E" role="radio" aria-checked="false">E</button><button type="button" class="group-btn" data-group="F" role="radio" aria-checked="false">F</button><button type="button" class="group-btn" data-group="G" role="radio" aria-checked="false">G</button>
+    </div>
+
+
+      <div class="identity"><label>记录方式 <select id="seat"><option value="">小组合作</option><option value="1">个人 · 1号</option><option value="2">个人 · 2号</option><option value="3">个人 · 3号</option><option value="4">个人 · 4号</option></select></label>
+      <button class="small12" id="report13">学习报告与接续</button></div>
+      <div class="progressLink"><button id="viewDataBtn" class="plain">本组成长卡</button><span id="landingStatus"></span></div>
+      <div class="tool13"><button id="observe13" class="door"><b>看</b><span>商品观察站<small>拆开包装，比较每袋和每个</small></span><i>›</i></button>
+      <button id="gift13" class="door"><b>05</b><span>50 元湘西伴手礼<small>两套方案 · 游客追加委托 · 答辩</small></span><i>›</i></button></div>
+    </div>
+    <div class="destinations">
+      <div class="destinationTitle"><strong>今天从哪里开始？</strong><span id="classGroup"></span></div>
+      <button class="door" data-room="read"><b>01</b><span>读懂商品信息<small>从商品标签和顾客的话里找条件</small></span><i>›</i></button>
+      <button class="door" data-room="ticket"><b>02</b><span>修复破损小票<small>画线段图，补回被遮住的三个量</small></span><i>›</i></button>
+      <button class="door" data-room="three"><b>03</b><span>一题三变<small>同一笔生意，三个不同的问题</small></span><i>›</i></button>
+      <div class="serveBox"><div><b>04　五步接待</b><small>5 个区域 · 15 位客人 · 每轮选 9 位</small></div>
+      <div class="switches"><button id="teach" aria-pressed="true">建模练习</button><button id="classic" aria-pressed="false">经典五步</button></div>
+      <p id="modeNote"></p>
+      <button type="button" id="startBtn" class="btn-primary btn-start">进入超市 · 开始营业</button>
+      <button type="button" id="continueBtn" class="btn-continue" hidden>继续上次任务</button></div>
+    </div></main>
+        <div class="extras13"><button class="ghost" id="studio13">生成生活情境</button><button class="ghost" id="voice13">朗读设置</button></div>
+    <details class="teacher-set">
+      <summary>⚙️ 教师设置</summary>
+      <label class="seed-label">固定题目种子号
+        <input id="seedInput" type="text" inputmode="numeric" autocomplete="off" value="20260904">
+      </label>
+      <p class="seed-note">同样的作答过程可以复现相同的变式。切换小组时分别保存进度。</p>
+    </details>
+
+    <p class="start-privacy">本地规则诊断与自动变式 · 不录音、不采集姓名 · 记录只存本机 · 价格均为课堂模拟价</p>
+</div>
+</section>
+<dialog id="room" aria-labelledby="roomTitle">
+ <div class="roomTop"><div><small id="lessonMeta"></small><h2 id="roomTitle"></h2></div>
+ <button class="ghost" id="homeLesson">返回首页</button></div>
+ <div id="lessonBody"></div>
+</dialog>
+
+<!-- ============ 主界面（超市场景） ============ -->
+<section id="mainScreen" class="screen main-screen" hidden>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>金牌导购员·湘西特产超市</h1>
+      <p class="brand-sub">点击客人、听懂需求、用乘除法完成接待</p>
+    </div>
+    <div class="pills">
+      <button type="button" id="voiceBtn" class="pill pill-btn" aria-pressed="true" title="角色语音 开/关">🔊 语音开</button>
+      <button type="button" id="aiBtn" class="pill pill-btn" title="打开 AI 诊断面板">🧠 AI诊断</button>
+      <button class="pill pill-btn" id="groupPill">换组 · A</button>
+      <span class="pill pill-progress" id="servedPill">已接待 0/9</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="hintbar" id="hintBar">点击客人头上的发光圆点，听听他们想买什么</div>
+    <div class="err-badge" id="errBadge" title="AI 错题教练实时小卡">
+      <span class="err-num">待练 <b id="errCount">0</b> 项</span>
+      <span class="err-sub">按本组作答安排练习</span>
+    </div>
+    <img class="scene-bg" id="sceneBg" alt="" aria-hidden="true">
+    <div class="scroller" id="scroller" tabindex="0" aria-label="超市场景画面，可左右滑动查看各位客人">
+      <div class="world" id="world">
+        <img id="sceneImg" class="scene-img" alt="一楼大厅场景图">
+        <div id="hotspots" class="hotspots"></div>
+      </div>
+    </div>
+    <div class="scene-plate" id="scenePlate">
+      <span class="plate-icon" id="plateIcon">🏮</span>
+      <span id="plateName">一楼大厅</span>
+    </div>
+    <div class="ai-float">
+      <button type="button" id="aiFloatBtn" class="ai-float-btn" title="打开 AI 诊断面板">🧠 AI错题</button>
+      <button type="button" id="goPracticeBtn" class="ai-float-btn gold" title="打开诊断面板，跳转专项练习">★ 专项练习</button>
+    </div>
+  </main>
+
+  <nav class="scene-nav" id="sceneNav" aria-label="场景导航"></nav>
+
+  <!-- 对话气泡 + 接待台（底部浮层） -->
+  <div class="dock" id="dock">
+    <div id="bubble" class="bubble" hidden>
+      <div class="bubble-head">
+        <span class="bubble-avatar" id="bubbleAvatar">👵</span>
+        <span class="bubble-name" id="bubbleName">吴奶奶</span>
+        <button type="button" id="replayBtn" class="replay" title="重播客人的问题">🔊 重播</button>
+      </div>
+      <small id="audioState" aria-live="polite"></small><p class="bubble-text" id="bubbleText"></p>
+    </div>
+
+    <section id="counter" class="counter" hidden aria-label="接待台">
+      <div class="counter-inner">
+        <header class="counter-head">
+          <h2>我是导购员，我来解决</h2>
+          <div class="head-right">
+            <span class="practice-tag" id="practiceTag" hidden>专项练习</span>
+            <span class="timer" id="qTimer" title="本题用时">⏱ 00:00</span>
+            <button type="button" id="practiceExitBtn" class="counter-close" hidden>退出专项练习</button>
+            <button type="button" id="counterClose" class="counter-close" aria-label="返回场景">✕ 返回场景</button>
+          </div>
+        </header>
+        <div id="route"></div><div class="counter-body">
+          <div class="counter-left">
+            <div class="product-card">
+              <img id="productImg" alt="">
+              <span id="productEmoji" class="product-emoji" hidden>🍬</span>
+              <h3 id="productName"></h3>
+              <p class="price-tag">课堂模拟价 · 每<span id="priceUnit"></span><span id="priceNum"></span>元</p>
+            </div>
+            <div class="steps-card" aria-label="五步进度">
+              <p class="steps-title">🧭 五步解决</p>
+              <ol class="step-chips" id="stepChips">
+                <li data-chip="1"><b>1</b>找量</li>
+                <li data-chip="2"><b>2</b>关系</li>
+                <li data-chip="3"><b>3</b>计算</li>
+                <li data-chip="4"><b>4</b>单位</li>
+                <li data-chip="5"><b>5</b>表达</li>
+              </ol>
+            </div>
+            <div class="formula-card" aria-label="三量关系卡">
+              <p class="formula-title">📐 三量关系卡</p>
+              <p class="formula-line">单价 × 数量 = 总价</p>
+              <p class="formula-line">总价 ÷ 单价 = 数量</p>
+              <p class="formula-line">总价 ÷ 数量 = 单价</p>
+            </div>
+          </div>
+          <div class="counter-right">
+            <div class="order-card">
+              <p class="order-title">🧾 顾客委托单</p>
+              <p id="orderText"></p>
+            </div>
+            <div class="step-area" id="stepArea"></div>
+            <div id="hintTools"></div><p class="feedback" id="feedback" aria-live="polite"></p>
+            <p class="served-note" id="servedNote" hidden>✓ 这位客人已经接待完成啦</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 接待完成提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 一轮完成 -->
+  <div id="doneOverlay" class="done-overlay" hidden>
+    <div class="done-card">
+      <h2>🎉 今日接待完成！</h2>
+      <p class="done-text">9 位客人都接待好啦，每一位都满意地离开了超市！打开成长卡看看还有哪些需要巩固。</p>
+      <button id="doneCoach" class="btn-primary">查看成长卡</button><button type="button" id="resetBtn" class="btn-primary">新一轮接待</button><button class="btn-continue" id="doneHome">换一组</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ AI 诊断面板（全局浮层，开始页也能打开） ============ -->
+<div id="aiPanel" class="ai-panel" hidden>
+  <div class="ai-panel-inner">
+    <header class="ai-panel-head">
+      <img loading="lazy" src="assets/welcome-four-guests-v1.webp" alt="四位代表顾客">
+      <div class="ai-panel-titles">
+        <h2>🧠 AI 错题教练</h2>
+        <p id="groupLabel">本组记录 · 本地规则诊断</p>
+      </div>
+      <button type="button" id="aiCloseBtn" class="ai-close" aria-label="关闭面板">✕</button>
+    </header>
+
+    <div class="ai-stats">
+      <div class="ai-stat"><b id="statTotal">0</b><span>作答题次</span></div>
+      <div class="ai-stat"><b id="statErrQ">0</b><span>出错题次</span></div>
+      <div class="ai-stat"><b id="statErrTimes">0</b><span>待练项目</span></div>
+    </div>
+
+    <section class="ai-sec" id="recoSec">
+      <h3>下一步怎么练</h3>
+      <div id="recoList"></div>
+      <button type="button" id="startPracticeBtn" class="btn-primary practice-start">开始专项</button>
+    </section>
+    <section class="ai-sec"><h3>我的学习进度</h3><div id="skills"></div></section>
+    <section class="ai-sec"><h3>五步记录 · 各步出错题次</h3><div id="eBars" class="e-bars"></div><p id="focusText" class="focus-text"></p></section>
+    <section class="ai-sec"><h3>成长卡 · 点开看每次选择</h3><div id="errList"></div></section>
+    <button type="button" id="resetDataBtn" class="ai-reset" title="仅清空本组第13版记录">🗑 清空本组记录</button>
+  </div>
+</div>
+
+<!-- ============ 专项练习结算 ============ -->
+<div id="practiceResult" class="practice-result" hidden>
+  <div class="pr-card">
+    <h2 id="prTitle"></h2>
+    <p id="prText"></p>
+    <div class="pr-btns">
+      <button type="button" id="prBackBtn" class="btn-primary">回到综合接待</button>
+      <button type="button" id="prRetryBtn" class="btn-continue" style="margin:10px 0 0">↻ 再练一轮</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="lesson.js?v=13"></script>
+<script src="market.js?v=13"></script>
+</body>
+</html>
