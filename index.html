@@ -219,8 +219,13 @@
 </div>
 
 <script src="data.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=13.1"></script>
 <script src="lesson.js?v=13"></script>
 <script src="market.js?v=13"></script>
-</body>
+<script>
+// 读完首页后预热一楼入口，避免在学生选组时争用带宽。
+window.addEventListener('load',function(){
+  const img=new Image();img.fetchPriority='low';img.src='assets/scene_hall.webp';
+},{once:true});
+</script></body>
 </html>
