@@ -1,10 +1,5 @@
-/* ============================================================
- * 数据文件：由 01_题库.json 与 02_客人座位表.json 自动同步生成，
- * 内容与母本一字不差。如需改题，请改 JSON 后重新同步，勿手改本文件。
- * ========================================================== */
-const QUESTION_BANK = 
-{
-  "version": "2026.09.14-ai-diagnosis-checkout-v6",
+const QUESTION_BANK={
+  "version": "14",
   "notice": "湘西地域相关商品品类／课堂情境商品标签，价格为课堂模拟价",
   "questions": [
     {
@@ -14,12 +9,12 @@ const QUESTION_BANK =
       "product": "凤凰姜糖",
       "emoji": "🍬",
       "image": "assets/products/fenghuang-ginger-candy.webp",
-      "unitPrice": 9,
+      "unitPrice": 18,
       "quantity": 4,
       "unit": "袋",
       "customer": "吴奶奶",
       "avatar": "👵",
-      "text": "凤凰姜糖每袋9元，我想买4袋，一共要付多少元？"
+      "text": "凤凰姜糖每袋18元，我想买4袋，一共要付多少元？"
     },
     {
       "id": "T02",
@@ -28,12 +23,12 @@ const QUESTION_BANK =
       "product": "丹青泡椒",
       "emoji": "🌶️",
       "image": "assets/products/danqing-pickled-pepper.webp",
-      "unitPrice": 18,
+      "unitPrice": 9,
       "quantity": 4,
       "unit": "罐",
       "customer": "张伯伯",
       "avatar": "👨‍🦳",
-      "text": "丹青泡椒每罐18元，我要买4罐，一共要付多少元？"
+      "text": "丹青泡椒每罐9元，我要买4罐，一共要付多少元？"
     },
     {
       "id": "T03",
@@ -210,12 +205,12 @@ const QUESTION_BANK =
       "product": "凤凰姜糖",
       "emoji": "🍬",
       "image": "assets/products/fenghuang-ginger-candy.webp",
-      "unitPrice": 9,
+      "unitPrice": 18,
       "quantity": 4,
       "unit": "袋",
       "customer": "吴奶奶",
       "avatar": "👵",
-      "text": "4袋凤凰姜糖一共36元，平均每袋多少元？"
+      "text": "4袋凤凰姜糖一共72元，平均每袋多少元？"
     },
     {
       "id": "U02",
@@ -238,12 +233,12 @@ const QUESTION_BANK =
       "product": "丹青泡椒",
       "emoji": "🌶️",
       "image": "assets/products/danqing-pickled-pepper.webp",
-      "unitPrice": 18,
+      "unitPrice": 9,
       "quantity": 5,
       "unit": "罐",
       "customer": "石叔叔",
       "avatar": "👨",
-      "text": "5罐丹青泡椒一共90元，平均每罐多少元？"
+      "text": "5罐丹青泡椒一共45元，平均每罐多少元？"
     },
     {
       "id": "U04",
@@ -303,9 +298,7 @@ const QUESTION_BANK =
     }
   ]
 };
-
-const SEATING = 
-{
+const SEATING={
   "scenes": [
     {
       "id": "hall",
@@ -382,7 +375,7 @@ const SEATING =
       ],
       "questionId": "T01",
       "supportQuestionId": "T02",
-      "audio": "assets/voices/guest_00_wu_nainai.mp3",
+      "audio": "assets/yue/wu.wav",
       "supportAudio": "assets/voices/guest_00_support.mp3",
       "thanksAudio": "assets/voices/guest_00_thanks.mp3"
     },
@@ -433,7 +426,7 @@ const SEATING =
       ],
       "questionId": "T02",
       "supportQuestionId": "T01",
-      "audio": "assets/voices/guest_03_zhang_bobo.mp3",
+      "audio": "assets/yue/zhang.wav",
       "supportAudio": "assets/voices/guest_03_support.mp3",
       "thanksAudio": "assets/voices/guest_03_thanks.mp3"
     },

@@ -114,6 +114,7 @@ const prRetryBtn  = $('prRetryBtn');
  * ============================================================ */
 let currentAudio = null;
 function stopVoice() {
+  window.hush14?.();
   voiceNotice('');
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -210,10 +211,10 @@ function playBad() {                      // 答错：低沉短促"嘟嘟"
   tone(196, 0, 0.14, 'square', 0.1);      // G3
   tone(155.56, 0.11, 0.26, 'square', 0.1);// Eb3
 }
-const SETTINGS_KEY='xx13.settings';
+const SETTINGS_KEY='xx14.settings';
 function loadSettings() {
   try {
-    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY)||localStorage.getItem('xx13.settings'));
     if (s) return { voiceOn: s.voiceOn !== false, seed: String(s.seed || '20260904'), sid: s.sid || '', deep: s.deep!==false };
   } catch (e) { /* 忽略损坏数据 */ }
   return { voiceOn: true, seed: '20260904', sid: '' };
@@ -438,7 +439,7 @@ function buildInfoItems(q) {
     pool = ['带了' + (sum + 20) + '元', '货架上还剩' + (n + 3) + u, '买了' + (n + 2) + u];
   } else if (q.type === 'quantity') {
     known = ['每' + u + p + '元', (q.phaseText?'一共':'带了') + sum + '元'];
-    pool = ['买了' + (n + 2) + u, '货架上还剩' + (n + 4) + u, '每' + u + (p - 5) + '元'];
+    pool = ['买了' + (n + 2) + u, '货架上还剩' + (n + 4) + u, '每' + u + (p>5?p-5:p+3) + '元'];
   } else {
     known = ['买了' + n + u, '一共' + sum + '元'];
     pool = ['带了' + (sum + 30) + '元', '买了' + (n + 2) + u, '货架上还剩' + (n + 2) + u];
@@ -578,15 +579,21 @@ const issues = {
 };
 const stages=['待纠正','提示后完成','独立完成','初步掌握','迁移通过'];
 const phases=['同类巩固','独立变式','迁移检验'];
-const kinds={custom:'生活委托',observation:'商品观察',gift:'礼包小计',read:'筛选信息',ticket:'小票修复',three:'一题三变',normal:'接待',support:'提示题',return:'原题回访',practice:'专项'};
+const kinds={fix:'定点订正',redo:'原题重做',draw:'画线段图',pack:'礼盒三问',custom:'生活委托',observation:'商品观察',gift:'礼包小计',read:'筛选信息',ticket:'小票修复',three:'一题三变',normal:'接待',support:'提示题',return:'原题回访',practice:'专项'};
 const titles=['','找量','判关系','计算','单位','表达'];
 const memory={};
+function legacy14(g){
+ try{const old=JSON.parse(localStorage.getItem('xx13.group.'+g));if(!old)return null;
+  if(old.lesson){old.lesson13=old.lesson;delete old.lesson}
+  return old
+ }catch{return null}
+}
 let db, task=null, review=null;
-const storeKey=()=> 'xx13.group.'+state.group;
+const storeKey=()=> 'xx14.group.'+state.group;
 const fresh=()=>({serial:0, round:1, records:[],skills:{},seen:[],served:[],scene:SCENE_LIST[0].id,pending:null});
 function readGroup(){
   let obj;
-  try { obj=memory[storeKey()]||JSON.parse(localStorage.getItem(storeKey())); }catch{}
+  try { obj=memory[storeKey()]||JSON.parse(localStorage.getItem(storeKey()))||legacy14(state.group); }catch{}
   db=obj||fresh();
   state.served=new Set(db.served);
   state.sceneId=db.scene;
@@ -631,7 +638,7 @@ function recordEvent(task,step,choice,issue='',hint=''){
       s=db.skills[key]={key,issue,step:e.step,type:task.q.type,status:0,phase:0,misses:0,first:task.id,origin:task.id,streak:0};
     }
     s.misses++; s.last=task.id;
-    s.status=0; s.streak=0;
+    s.status=0; s.streak=0;s.lastMistake=task.id;
     if(task.kind!=='practice'||task.focus!==key) s.phase=0;
   }
   saveRound();
@@ -669,9 +676,12 @@ function variant(s,help=false){
   }
   candidates.sort((x,y)=>x.weight-y.weight);
   const q=candidates[0].q, p=q.unitPrice,n=q.quantity,u=q.unit,t=p*n,g=q.product;
-  const guest=GUESTS[Math.floor(rng()*GUESTS.length)];
+  const others=GUESTS.filter(v=>v.name!==source.customer);
+  const freshGuests=others.filter(v=>!state.served.has(v.id)&&v.name!==previous?.customer);
+  const pool=freshGuests.length?freshGuests:others;
+  const guest=pool[Math.floor(rng()*pool.length)];
   const level=help?0:s.phase;
-  q.id='V13-'+state.group+'-'+(db.serial+1);
+  q.id='V14-'+state.group+'-'+(db.serial+1);
   q.customer=guest.name;q.avatar=guest.avatar;
   const price=g+'每'+u+p+'元';
   q.phaseText=level>0;
@@ -688,7 +698,7 @@ function variant(s,help=false){
   };
   q.text=texts[s.type][level];
   if(level===2&&s.type==='total')q.stock=n+5;
-  if(level===2&&s.type!=='total'&&[1,2].includes(s.step)){
+  if((level===2||s.issue==='money')&&s.type!=='total'&&[1,2].includes(s.step)){
     q.change=5+Math.floor(rng()*5);
     q.paid=t+q.change;
     q.text=s.type==='quantity'?'我带了'+q.paid+'元，先花了'+q.change+'元买明信片。余下的钱正好用来买'+g+'，每'+u+p+'元。我买了几'+u+'？':
@@ -698,7 +708,7 @@ function variant(s,help=false){
   return q;
 }
 function create(q,kind,guestId,opts={}){
-  const r={id:++db.serial,q,kind,guestId,deep:opts.root?record(opts.root).deep:settings.deep!==false,round:db.round,events:[],start:Date.now(),step:1,...opts};
+  const r={id:++db.serial,q,kind,guestId,deep:true,round:db.round,events:[],start:Date.now(),step:1,...opts};
   db.pending=r.id;db.records.push(r);
   db.seen.push(sig(q));if(db.seen.length>320)db.seen.shift();
   saveRound(); showTask(r);
@@ -707,7 +717,7 @@ function openGuest(id){
   if(!counter.hidden)return;
   const g=GUESTS.find(x=>x.id===id);
   if(pending()){
-    if(pending().guestId===id)showTask(pending());else openAiPanel();
+    showTask(pending());
     return;
   }
   if(state.served.has(id)){
@@ -720,7 +730,7 @@ function playQuestion(){
   const r=task;
   if(!r)return;
   const guest=GUESTS.find(g=>g.id===r.guestId);
-  playGuestVoice(guest&&guest.questionId===r.q.id?guest.audio:'',r.q.text,guest?.voiceRole||'middleFemale');
+  playGuestVoice(guest&&QUESTIONS[guest.questionId]?.text===r.q.text?guest.audio:'',r.q.text,guest?.voiceRole||'middleFemale');
 }
 function showTask(r){
   aiPanel.hidden=practiceResult.hidden=doneOverlay.hidden=true;
@@ -737,13 +747,14 @@ function showTask(r){
   const focus=skillAt(r);
   $('route').textContent=r.kind==='practice'?'专项 '+(r.phase+1)+'/3  ·  '+phases[r.phase]+(r.phase?'  ·  请独立完成':'  ·  '+issues[focus.issue][0]):
     r.kind==='support'?'先试简单题，做完自动回到原题。':r.kind==='return'?'回到原来的委托。请重新读题，独立完成。':'';
-  document.querySelector('.formula-card').hidden=!!(r.kind==='return'||r.phase);
+  document.querySelector('.formula-card').hidden=!!(r.kind==='return'||r.phase||r.bookSource);
   counterClose.textContent=r.readOnly?'返回场景':'暂停并返回';
   servedNote.hidden=!r.readOnly;
   bubble.hidden=counter.hidden=false;
-  startQTimer(); renderStep();playQuestion();
+  startQTimer(); renderStep();if(r.bookSource)intro14(r);else playQuestion();
 }
 function closeGuest(){
+  window.rest14?.();
   stopVoice();stopQTimer();
   stage.classList.remove('locked');mainScreen.classList.remove('locked');
   counter.hidden=bubble.hidden=true;task=null;state.currentGuestId=null;updateBadge();
@@ -751,6 +762,7 @@ function closeGuest(){
 
 
 function renderStep(){
+  window.rest14?.();
   const r=task;
   stepChips.querySelectorAll('li').forEach(li=>{
     const n=+li.dataset.chip;
@@ -764,22 +776,24 @@ function renderStep(){
   else if(r.deep && r.step===4 && r.chosenUnit)unitMeaning();
   else [null,findAmounts,chooseRelation,renderStep3,chooseUnit,explain][r.step]();
   if(r.feedback)fb(r.feedback,'bad');
+  if(!r.readOnly)watch14(r);
   offerHelp();
 }
 function advance(choice){
   const s=skillAt(task);
-  if(task.kind==='practice' && s.step===task.step && s.step!==3&&!task.probed){
+  if(task.kind==='practice' && s.step===task.step && s.step<5 && s.step!==3&&!task.probed){
     task.probeChoice=choice;task.feedback='';saveRound();showProbe();return;
   }
   log(choice);
   task.feedback='';
+  if(task.kind==='fix'){nextFix14();return}
   if(task.step===5){complete();return}
   task.step=++answer.step;saveRound();playGood();renderStep();
 }
 function incorrect(choice,issue){
-  const hint=predict(task.q,issue);
+  const hint=issue==='money'&&task.q.paid&&task.q.type==='quantity'?'从原有的钱里扣掉已经花掉的部分。还剩多少元？':predict(task.q,issue);
   task.feedback=hint;log(choice,issue,hint);
-  playBad();fb(hint,'bad');
+  playBad();fb(hint,'bad');assist14(task,issue,hint);
   stepChips.querySelector('[data-chip="'+task.step+'"]').classList.add('error');
   offerHelp();
   if(feedback.getBoundingClientRect().bottom>document.querySelector('.counter-inner').getBoundingClientRect().bottom)
@@ -787,7 +801,7 @@ function incorrect(choice,issue){
 }
 function offerHelp(){
   const r=task, bad=errors(r).filter(e=>e.step===r.step);
-  if(bad.length<2||r.kind==='support'||r.kind==='practice'||$('supportOfferBtn'))return;
+  if(task.bookSource||bad.length<2||r.kind==='support'||r.kind==='practice'||$('supportOfferBtn'))return;
   const b=button('试一道简单题，再回来',()=>{
     const key=keyOf(r.q,bad.at(-1).issue);
     const q=variant(db.skills[key],true);
@@ -801,7 +815,7 @@ function findAmounts(){
   stepArea.append(el('p','step-title','第1步 · 找出解决问题需要的两条信息'));
   const box=el('div','info-btns');
   if(q.paid&&!task.subtotal){
-    stepArea.replaceChildren(el('p','step-title','先算一算，买'+q.product+'实际花了多少钱？'));
+    stepArea.replaceChildren(el('p','step-title',q.type==='quantity'?'先算一算，还剩多少元可以买'+q.product+'？':'先算一算，买'+q.product+'实际花了多少钱？'));
     const row=el('div','num-build'),field=el('input','result-input');
     field.inputMode='numeric';field.maxLength=6;field.id='actualPaid';
     field.setAttribute('aria-label','商品实际总价');
@@ -852,10 +866,10 @@ function chooseRelation(){
     b.dataset.type=rel.type;row.append(b);
   }
   stepArea.append(row);
-  if(task.kind==='practice'&&skillAt(task).issue==='segments'&&!task.diagram){
+  if((task.kind==='fix'&&task.fixSegments||task.kind==='practice'&&skillAt(task).issue==='segments')&&!task.diagram){
     row.hidden=true;
     builder(stepArea,task,()=>{task.diagram=true;saveRound();renderStep()});
-  }else if(task.deep && !task.phase && task.kind!=='return' && task.kind!=='practice')addBarTool();
+  }else if(!task.bookSource && task.deep && !task.phase && task.kind!=='return' && task.kind!=='practice')addBarTool();
 }
 function operands(q){
   return shuffle([...new Set(calcExpect(q).nums)]);
@@ -918,11 +932,12 @@ function explain(){
 function complete(){
   const r=task;
   if(!r||r.end)return;
-  r.end=Date.now();r.clean=!errors(r).length;db.pending=null;
+  r.end=Date.now();r.clean=!errors(r).length&&!r.helpUsed;db.pending=null;
   for(const key of new Set(errors(r).map(e=>keyOf(r.q,e.issue)))){
     const s=db.skills[key];
     s.status=1;s.phase=0;
   }
+  if(r.bookSource){finish14(r);return}
   if(r.kind==='support'){
     const root=record(r.root);
     saveRound();
@@ -932,7 +947,7 @@ function complete(){
   if(r.kind==='practice'){
     const s=skillAt(r);
     // 后面步骤的失误独立建档，不抹掉前面已验证的进步。迁移检验须全题独立。
-    const laterOnly=!r.clean && r.phase<2 && errors(r).every(e=>e.step>s.step);
+    const laterOnly=!r.helpUsed&&!r.clean && r.phase<2 && errors(r).every(e=>e.step>s.step);
     r.focusPassed=r.clean||laterOnly;
     if(r.focusPassed){
       s.streak++; s.phase=r.phase+1;s.status=r.phase+2;
@@ -1060,7 +1075,7 @@ function selectGroup(g){
   });
   continueBtn.hidden=!pending();
   continueBtn.textContent=pending()?'继续上次的'+phaseTitle(pending())+' · 第'+pending().step+'步':'';
-  startBtn.textContent=state.served.size?'进入超市 · 已接待 '+state.served.size+' 位':'进入超市 · 开始营业';
+  startBtn.textContent='进入超市　→';
 }
 function startShopping(){
   startScreen.hidden=true;mainScreen.hidden=false;aiPanel.hidden=true;
@@ -1096,7 +1111,7 @@ resetDataBtn.onclick=()=>{
   db=fresh();state.served.clear();state.sceneId=db.scene;saveRound();selectGroup(state.group);openAiPanel();
 };
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||$('room').open)return;
+  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
   if(!aiPanel.hidden)aiCloseBtn.click();
   else if(!practiceResult.hidden)prBackBtn.click();
   else if(!counter.hidden)closeGuest();
@@ -1172,4 +1187,3 @@ function showProbe(){
     },'opt-btn probe'));
   }
 }
-

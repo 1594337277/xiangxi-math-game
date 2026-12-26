@@ -9,17 +9,15 @@ const rubricLabels={given:'说清两个已知条件',relation:'指出所求量�
 function updateLanding(){
   $('classGroup').textContent=profileName(state.group);
   $('landingStatus').textContent=activeSkills().length?'待巩固 '+activeSkills().length+' 项':'已完成 '+db.records.filter(r=>r.end).length+' 题次';
-  const deep=settings.deep!==false;
-  $('teach').setAttribute('aria-pressed',String(deep));$('classic').setAttribute('aria-pressed',String(!deep));
-  $('modeNote').textContent=deep?'可画图，自己回验，讲给同伴听。':'沿用第11版五步接待和专项练习。';
-  if(pending())$('modeNote').textContent+=' 未完成的任务沿用原模式。';
+  settings.deep=true;
+  $('mybook').textContent=(state.group.length>1?'我的':'本组')+'错题本'+(activeSkills().length?' · '+activeSkills().length:'');
   for(const b of document.querySelectorAll('.door')){
     const kind=b.dataset.room;
     b.querySelector('i').textContent=db.lesson?.[kind]?.finished?'✓':'›';
   }
 }
-$('teach').onclick=()=>{settings.deep=true;saveSettings();updateLanding()};
-$('classic').onclick=()=>{settings.deep=false;saveSettings();updateLanding()};
+
+
 const add=(node,t,c,text)=>node.appendChild(el(t,c,text));
 function action(node,text,fn,key='',cls='lessonBtn'){
   const b=button(text,fn,cls);if(key)b.dataset.action=key;node.append(b);return b;
@@ -73,7 +71,7 @@ function finishActivity(r){
 }
 function trouble(r,step,choice,issue,box,tip){
   const text=tip||predict(r.q,issue);
-  recordEvent(r,step,choice,issue,text);message(box,text);playBad();
+  recordEvent(r,step,choice,issue,text);message(box,text);playBad();branchHint14(r,issue,box);
 }
 function relationIssue(q,t){
   return q.type==='total'?'forward':t!=='total'?'swapped':q.type==='unit'?'inverseP':'inverseN';
@@ -170,6 +168,7 @@ function unitMeaning(){
 function rubric(){
   const r=task;
   add(stepArea,'p','step-title','第5步 · 讲给同伴听');
+  if(!r.phase&&!r.bookSource)add(stepArea,'p','sentence-card','我知道……，要求……。根据……，所以……。');
   add(stepArea,'p','sub12','请先完整说一遍，再由听者逐项勾选。没讲清的部分可以再讲一次。');
   const row=add(stepArea,'div','answerRow');
   const who=add(row,'select','assessor');who.setAttribute('aria-label','谁来评价');
@@ -199,12 +198,12 @@ issues.meaning=['单价和总价的单位含义','同样用元，每件花的钱
 
 // 信息筛选。标价、净含量、库存是模拟课堂信息。
 const reads=[
-  {q:goods('丹青泡椒','罐',18,4,'total'),story:'我买了 4 罐丹青泡椒，一共要花多少钱？',photo:'assets/products/danqing-pickled-pepper.webp',
-   cards:[['单价','每罐 18 元','price'],['数量','买 4 罐','count'],['无关','每罐净含量 500 克','other'],['无关','货架上有 12 罐','other']]},
+  {q:goods('丹青泡椒','罐',9,4,'total'),story:'我买了 4 罐丹青泡椒，一共要花多少钱？',photo:'assets/products/danqing-pickled-pepper.webp',
+   cards:[['单价','每罐 9 元','price'],['数量','买 4 罐','count'],['无关','每罐净含量 500 克','other'],['无关','货架上有 12 罐','other']]},
   {q:goods('古丈毛尖','盒',70,5,'quantity'),story:'我有 350 元，全部用来买古丈毛尖，正好能买几盒？',photo:'assets/products/xiangxi-tea.webp',
    cards:[['单价','每盒 70 元','price'],['总价','全部花完 350 元','money'],['无关','每盒净含量 100 克','other'],['无关','超市 9 点开门','other']]},
-  {q:goods('凤凰姜糖','袋',9,3,'unit'),story:'我买 3 袋姜糖，付了 30 元，找回 3 元。平均每袋多少钱？',photo:'assets/products/fenghuang-ginger-candy.webp',
-   cards:[['数量','购买 3 袋','count'],['总价','实际花费 27 元','money'],['过程','付给收银员 30 元','money'],['过程','找回 3 元','money'],['无关','一箱装 24 袋','other']]}
+  {q:goods('凤凰姜糖','袋',18,3,'unit'),story:'我买 3 袋姜糖，付了 60 元，找回 6 元。平均每袋多少钱？',photo:'assets/products/fenghuang-ginger-candy.webp',
+   cards:[['数量','购买 3 袋','count'],['总价','实际花费 54 元','money'],['过程','付给收银员 60 元','money'],['过程','找回 6 元','money'],['无关','一箱装 24 袋','other']]}
 ];
 function readRoom(){
   goRoom('读懂商品信息');const l=getLesson('read');
@@ -215,11 +214,11 @@ function readRoom(){
     action(bodyLesson,'再分一次',()=>newSet('read',readRoom),'repeat','plain');return;
   }
   const i=l.current,o=reads[i],r=activityRecord('read',i,o.q);
-  const split=add(bodyLesson,'div','split12');
+  r.q.text=o.story;const split=add(bodyLesson,'div','split12');
   const card=add(split,'section','paper12');
   add(card,'small','eyebrow','游客委托　'+(i+1)+' / 3');
   add(card,'h3','',o.story);
-  const pic=add(card,'img','goodsPic');pic.src=o.photo;pic.alt=o.q.product;
+  const pic=add(card,'img','goodsPic');pic.src=o.photo;pic.alt=o.q.product;inspect14(card,pic,[["每罐 9 元","净含量 500 克"],["每盒 70 元","净含量 100 克"],["付款 60 元","找回 6 元"]][i]);
   add(card,'p','sub12','课堂模拟标签 · 价格、重量及库存仅供练习');
   const right=add(split,'section','paper12');
   if(i===2&&!r.actual){
@@ -229,8 +228,8 @@ function readRoom(){
     const msg=add(right,'div','');
     action(line,'确认',()=>{
       if(value(amt)===null)return message(msg,'先算一算，再填写。');
-      if(value(amt)!==27)return trouble(r,1,'总价 '+amt.value+'元','money',msg);
-      r.actual=true;recordEvent(r,1,'实际花费 27 元');readRoom();
+      if(value(amt)!==54)return trouble(r,1,'总价 '+amt.value+'元','money',msg);
+      r.actual=true;recordEvent(r,1,'实际花费 54 元');readRoom();
     },'spent');return;
   }
   add(right,'h3','','把信息放到合适的栏目');
@@ -268,17 +267,21 @@ function readRoom(){
   }
 }
 const tickets=[
-  goods('凤凰姜糖','袋',9,3,'total'),goods('湘西糍粑','个',2,4,'unit'),
-  goods('永顺莓茶','盒',25,3,'quantity'),goods('猕猴桃','千克',10,3,'quantity')];
+  goods('凤凰姜糖','袋',18,3,'total'),goods('湘西糍粑','个',2,6,'unit'),
+  goods('茶叶','盒',60,3,'quantity'),goods('猕猴桃','千克',10,10,'quantity')];
 const totalTicket=tickets.reduce((sum,q)=>sum+q.quantity*q.unitPrice,0);
-const triples=[goods('丹青泡椒','罐',18,5),goods('古丈毛尖','盒',70,5),goods('凤凰姜糖','袋',9,4)];
+const triples=[goods('丹青泡椒','罐',9,5),goods('古丈毛尖','盒',70,5),goods('凤凰姜糖','袋',18,4)];
 function modelRoom(k){
   const three=k==='three', l=getLesson(k);
   goRoom(three?'一题三变':'修复破损小票');
   const all=three?labels.map(type=>({...triples[l.set||0],type})):tickets;
   const split=add(bodyLesson,'div','split12'),ticket=add(split,'section','receipt12');
   add(ticket,'small','eyebrow',three?'对照练习  /  同一笔生意':'湘西特产超市  /  购物凭证');
-  add(ticket,'h3','',three?all[0].product+' · 轮流遮住一个量':'王爷爷的小票');
+  ticket.classList.add('realTicket');add(ticket,'h3','',three?all[0].product+' · 轮流遮住一个量':'购物小票');
+  if(!three){
+    const btn=action(ticket,'看破损原票',()=>{const on=ticket.classList.toggle('showSlip14');btn.textContent=on?'返回修复':'看破损原票';btn.setAttribute('aria-pressed',String(on))},'oldslip','ghost12');
+    const slip=add(ticket,'img','slip14');slip.src='assets/yue/slip.webp';slip.alt='合计346元的原始小票，四件商品都有墨迹遮挡的部分。'
+  }
   if(three){
     const line=add(ticket,'div','answerRow');
     triples.forEach((x,j)=>{
@@ -308,7 +311,7 @@ function modelRoom(k){
   if(!three)add(ticket,'h3','receiptSum','合计　'+totalTicket+' 元');
   add(ticket,'p','sub12',three?'每一行都在问同一笔买卖。点问号切换未知量。':'先补好前三行，再由整张小票的合计倒推最后一行。');
   const right=add(split,'section','paper12');
-  const i=l.current,q=all[i];
+  const i=l.current,q=all[i];ticket14(ticket,q,three,i);
   if(all.every((_,j)=>get(j)?.end)&&!l.revisit){
     compare(right,three,l,all,get);return;
   }
@@ -327,8 +330,8 @@ function modelRoom(k){
     add(row,'span','','元');
     action(row,'补回小计',()=>{
       if(value(inp)===null)return message(msg,'请填入小计金额。');
-      if(value(inp)!==30)return trouble(r,1,'小计 '+inp.value,'money',msg,'合计包括四种商品。先扣除前三行的金额。');
-      r.subtotal=true;recordEvent(r,1,'140－27－8－75＝30 元');again();
+      if(value(inp)!==100)return trouble(r,1,'小计 '+inp.value,'money',msg,'合计包括四种商品。先扣除前三行的金额。');
+      r.subtotal=true;recordEvent(r,1,'346－180－12－54＝100 元');again();
     },'subtotal');right.append(msg);return;
   }
   if(!r.diagram){
@@ -368,7 +371,7 @@ function compare(node,three,l,all,get){
     l.finished=true;saveRound();
     add(node,'h3','','四行都补好了');
     for(const q of all)add(node,'p','modelAnswer',q.product+'　'+equation(q));
-    add(node,'p','','最后一行先用 140－27－8－75 算出 30 元，再用 30÷10 得到 3 千克。');
+    add(node,'p','','最后一行先用 346－180－12－54 算出 100 元，再用 100÷10 得到 10 千克。');
     nextBox(node,'试试一题三变',()=>modelRoom('three'));
     action(node,'重新修复',()=>newSet('ticket',()=>modelRoom('ticket')),'repeat','plain');return;
   }
@@ -396,8 +399,8 @@ function compare(node,three,l,all,get){
 // 看板按组计数，组内多人共用设备时不推算个人成绩。
 function groupSnapshot(g){
   if(g===state.group)return db;
-  const k='xx13.group.'+g;
-  try{return memory[k]||JSON.parse(localStorage.getItem(k))||fresh()}catch{return fresh()}
+  const k='xx14.group.'+g;
+  try{return memory[k]||JSON.parse(localStorage.getItem(k))||legacy14(g)||fresh()}catch{return fresh()}
 }
 function board(){
   goRoom('教师学情看板',true);
@@ -474,7 +477,6 @@ function reportText(data){
 function exportRows(data){
   const link=document.createElement('a');
   const file=new Blob([reportText(data)],{type:'text/csv;charset=utf-8'});
-  link.href=URL.createObjectURL(file);link.download='乘法模型_第13版_'+(data.length===1?data[0].g:'七组')+'作答记录.csv';
+  link.href=URL.createObjectURL(file);link.download='乘法模型_第14版_'+(data.length===1?data[0].g:'七组')+'作答记录.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 }
-

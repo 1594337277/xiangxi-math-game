@@ -3,20 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>金牌导购员·湘西特产超市 · 第13版</title>
-<link rel="stylesheet" href="style.css?v=13">
+<title>金牌导购员·湘西特产超市 · 第14版</title>
+<link rel="stylesheet" href="style.css?v=14">
 <link rel="icon" href="data:,">
-</head>
+<link rel="stylesheet" href="v14.css?v=14"></head>
 <body><div id="storageNote" role="alert" hidden></div>
 
 <!-- ============ 开始页（上岗页） ============ -->
 <section id="startScreen" class="screen start-screen">
-  <div class="landing">
-    <header class="mast"><div><small>四年级数学　/　乘法模型　·　第 13 版</small><h1>湘西特产超市</h1></div>
-    <button id="board" class="ghost">教师学情看板 ↗</button></header>
-    <main class="welcome"><div class="welcomeLeft">
-      <div class="shopArt"><img fetchpriority="high" src="assets/start-onboard-four-guides-v1.webp" alt="湘西特产超市的四位小导购员和锦鸡伯伯"><span>金牌导购员　·　准备上岗</span></div>
-          <div class="group-pick" role="radiogroup" aria-label="选择匿名小组">
+<div class="landing"><header class="mast"><h1>湘西特产超市</h1><button id="teachMenu" class="ghost">教师中心</button></header>
+<main class="welcome14">
+<div class="hero14"><img alt="四位金牌导购员在湘西特产超市等你" src="assets/start-onboard-four-guides-v1.webp"><div>金牌导购员，准备上岗！</div></div>
+<section class="launch"><h2>今天谁来接待客人？</h2>
+<div class="group-pick" role="radiogroup" aria-label="选择小组">
       <span class="group-label">匿名小组</span>
       <button type="button" class="group-btn" data-group="A" role="radio" aria-checked="false">A</button>
       <button type="button" class="group-btn" data-group="B" role="radio" aria-checked="false">B</button>
@@ -25,35 +24,20 @@
     </div>
 
 
-      <div class="identity"><label>记录方式 <select id="seat"><option value="">小组合作</option><option value="1">个人 · 1号</option><option value="2">个人 · 2号</option><option value="3">个人 · 3号</option><option value="4">个人 · 4号</option></select></label>
-      <button class="small12" id="report13">学习报告与接续</button></div>
-      <div class="progressLink"><button id="viewDataBtn" class="plain">本组成长卡</button><span id="landingStatus"></span></div>
-      <div class="tool13"><button id="observe13" class="door"><b>看</b><span>商品观察站<small>拆开包装，比较每袋和每个</small></span><i>›</i></button>
-      <button id="gift13" class="door"><b>05</b><span>50 元湘西伴手礼<small>两套方案 · 游客追加委托 · 答辩</small></span><i>›</i></button></div>
-    </div>
-    <div class="destinations">
-      <div class="destinationTitle"><strong>今天从哪里开始？</strong><span id="classGroup"></span></div>
-      <button class="door" data-room="read"><b>01</b><span>读懂商品信息<small>从商品标签和顾客的话里找条件</small></span><i>›</i></button>
-      <button class="door" data-room="ticket"><b>02</b><span>修复破损小票<small>画线段图，补回被遮住的三个量</small></span><i>›</i></button>
-      <button class="door" data-room="three"><b>03</b><span>一题三变<small>同一笔生意，三个不同的问题</small></span><i>›</i></button>
-      <div class="serveBox"><div><b>04　五步接待</b><small>5 个区域 · 15 位客人 · 每轮选 9 位</small></div>
-      <div class="switches"><button id="teach" aria-pressed="true">建模练习</button><button id="classic" aria-pressed="false">经典五步</button></div>
-      <p id="modeNote"></p>
-      <button type="button" id="startBtn" class="btn-primary btn-start">进入超市 · 开始营业</button>
-      <button type="button" id="continueBtn" class="btn-continue" hidden>继续上次任务</button></div>
-    </div></main>
-        <div class="extras13"><button class="ghost" id="studio13">生成生活情境</button><button class="ghost" id="voice13">朗读设置</button></div>
-    <details class="teacher-set">
-      <summary>⚙️ 教师设置</summary>
-      <label class="seed-label">固定题目种子号
-        <input id="seedInput" type="text" inputmode="numeric" autocomplete="off" value="20260904">
-      </label>
-      <p class="seed-note">同样的作答过程可以复现相同的变式。切换小组时分别保存进度。</p>
-    </details>
-
-    <p class="start-privacy">本地规则诊断与自动变式 · 不录音、不采集姓名 · 记录只存本机 · 价格均为课堂模拟价</p>
-</div>
-</section>
+      
+<div class="seat14"><span id="classGroup"></span><label>记录方式 <select id="seat"><option value="">小组合作</option><option value="1">个人 · 1号</option><option value="2">个人 · 2号</option><option value="3">个人 · 3号</option><option value="4">个人 · 4号</option></select></label></div>
+<button id="startBtn" class="btn-primary btn-start">进入超市</button>
+<button id="continueBtn" class="btn-continue" hidden></button>
+<div class="shortcuts"><button id="viewDataBtn">成长卡</button><button id="mybook">我的错题本</button><button id="report13">学习报告</button></div><small id="landingStatus"></small>
+</section></main>
+<div class="belt14"><h2>导购员训练营</h2></div>
+<section class="training"><button id="observe13" data-room="observation" class="door"><img src="assets/products/danqing-pickled-pepper.webp" alt=""><span>观察商品<small>拆包装，看规格</small></span><i>›</i></button><button  data-room="read" class="door"><img src="assets/products/xiangxi-tea.webp" alt=""><span>读懂价签<small>从委托中找条件</small></span><i>›</i></button><button  data-room="ticket" class="door"><svg viewBox="0 0 64 64" stroke="#79451e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6l6 4 6-4 6 4 6-4 6 4 6-4v52l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#fff4d4"/><path d="M22 20h20M22 28h12M22 36h20M33 46h9"/></svg><span>修复小票<small>补回丢失的数字</small></span><i>›</i></button><button id="draw14" data-room="draw" class="door"><svg viewBox="0 0 64 64" stroke="#79451e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 41L43 5l15 16-38 36Z" fill="#f3be56"/><path d="M13 34l6 6M21 26l9 9M29 18l6 6M37 11l9 9"/></svg><span>画线段图<small>从一袋到一段</small></span><i>›</i></button><button  data-room="three" class="door"><img src="assets/products/fenghuang-ginger-candy.webp" alt=""><span>一题三变<small>换个问题想一想</small></span><i>›</i></button><button id="gift13" data-room="gift" class="door"><svg viewBox="0 0 64 64" stroke="#79451e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26h44v30H10z" fill="#c84325"/><path d="M6 20h52v10H6z" fill="#e37e45"/><path d="M27 20h10v36H27zM31 20C2 20 19-10 31 20c10-30 29 0 0 0Z" fill="#ffd36f"/></svg><span>湘西伴手礼<small>给游客搭配礼盒</small></span><i>›</i></button></section>
+<p class="start-privacy">课堂模拟价 · 记录只保存在本机 · 表达由同伴或老师听评</p>
+</div></section>
+<dialog id="teacher14"><div class="roomTop"><h2>教师中心</h2><button class="ghost" onclick="this.closest('dialog').close()">关闭</button></div>
+<div class="tools14"><button id="board">教师学情看板</button><button id="studio13">生成生活情境</button><button id="voice13">朗读设置</button>
+<label>固定题目种子号 <input id="seedInput" type="text" inputmode="numeric"></label><small>同样的作答过程可以复现相同的变式。错题按本地规则诊断，换设备前请在学习报告中保存进度。</small></div></dialog>
+<dialog id="book14" aria-label="小月的导购成长手册"></dialog>
 <dialog id="room" aria-labelledby="roomTitle">
  <div class="roomTop"><div><small id="lessonMeta"></small><h2 id="roomTitle"></h2></div>
  <button class="ghost" id="homeLesson">返回首页</button></div>
@@ -70,7 +54,7 @@
     </div>
     <div class="pills">
       <button type="button" id="voiceBtn" class="pill pill-btn" aria-pressed="true" title="角色语音 开/关">🔊 语音开</button>
-      <button type="button" id="aiBtn" class="pill pill-btn" title="打开 AI 诊断面板">🧠 AI诊断</button>
+      <button type="button" id="aiBtn" class="pill pill-btn" title="打开小月的导购成长手册">成长卡</button>
       <button class="pill pill-btn" id="groupPill">换组 · A</button>
       <span class="pill pill-progress" id="servedPill">已接待 0/9</span>
     </div>
@@ -94,7 +78,7 @@
       <span id="plateName">一楼大厅</span>
     </div>
     <div class="ai-float">
-      <button type="button" id="aiFloatBtn" class="ai-float-btn" title="打开 AI 诊断面板">🧠 AI错题</button>
+      <button type="button" id="aiFloatBtn" class="ai-float-btn" title="打开 AI 诊断面板">我的错题本</button>
       <button type="button" id="goPracticeBtn" class="ai-float-btn gold" title="打开诊断面板，跳转专项练习">★ 专项练习</button>
     </div>
   </main>
@@ -135,9 +119,9 @@
               <p class="steps-title">🧭 五步解决</p>
               <ol class="step-chips" id="stepChips">
                 <li data-chip="1"><b>1</b>找量</li>
-                <li data-chip="2"><b>2</b>关系</li>
+                <li data-chip="2"><b>2</b>判关系</li>
                 <li data-chip="3"><b>3</b>计算</li>
-                <li data-chip="4"><b>4</b>单位</li>
+                <li data-chip="4"><b>4</b>带单位</li>
                 <li data-chip="5"><b>5</b>表达</li>
               </ol>
             </div>
@@ -153,7 +137,7 @@
               <p class="order-title">🧾 顾客委托单</p>
               <p id="orderText"></p>
             </div>
-            <div class="step-area" id="stepArea"></div>
+            <div id="yueHelp" hidden aria-live="polite"></div><div class="step-area" id="stepArea"></div>
             <div id="hintTools"></div><p class="feedback" id="feedback" aria-live="polite"></p>
             <p class="served-note" id="servedNote" hidden>✓ 这位客人已经接待完成啦</p>
           </div>
@@ -202,7 +186,7 @@
     <section class="ai-sec"><h3>我的学习进度</h3><div id="skills"></div></section>
     <section class="ai-sec"><h3>五步记录 · 各步出错题次</h3><div id="eBars" class="e-bars"></div><p id="focusText" class="focus-text"></p></section>
     <section class="ai-sec"><h3>成长卡 · 点开看每次选择</h3><div id="errList"></div></section>
-    <button type="button" id="resetDataBtn" class="ai-reset" title="仅清空本组第13版记录">🗑 清空本组记录</button>
+    <button type="button" id="resetDataBtn" class="ai-reset" title="仅清空本组第14版记录">🗑 清空本组记录</button>
   </div>
 </div>
 
@@ -211,17 +195,18 @@
   <div class="pr-card">
     <h2 id="prTitle"></h2>
     <p id="prText"></p>
-    <div class="pr-btns">
+    <div class="pr-btns"><button class="btn-continue" id="reportBook">翻开错题本</button>
       <button type="button" id="prBackBtn" class="btn-primary">回到综合接待</button>
       <button type="button" id="prRetryBtn" class="btn-continue" style="margin:10px 0 0">↻ 再练一轮</button>
     </div>
   </div>
 </div>
 
-<script src="data.js?v=13"></script>
-<script src="app.js?v=13.1"></script>
-<script src="lesson.js?v=13"></script>
-<script src="market.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="lesson.js?v=14"></script>
+<script src="market.js?v=14"></script>
+<script src="v14.js?v=14"></script>
 <script>
 // 读完首页后预热一楼入口，避免在学生选组时争用带宽。
 window.addEventListener('load',function(){

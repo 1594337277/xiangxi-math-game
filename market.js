@@ -11,16 +11,16 @@ function listen13(node,text){
 function voiceRoom(){
   goRoom('朗读设置');
   const c=add(bodyLesson,'section','paper12');
-  add(c,'h3','','固定客人用原录音，变化的任务朗读当前题干');
+  add(c,'h3','','固定客人用本地配音，变化的任务朗读当前题干');
   add(c,'p','','提示题、专项题和新委托调用浏览器的中文语音。没有可用语音时仍能读文字作答。');
   action(c,settings.voiceOn?'关闭朗读与提示音':'打开朗读与提示音',()=>{voiceBtn.click();voiceRoom()},'toggleSound');
-  action(c,'试听中文题干',()=>say13('每罐丹青泡椒十八元，买两罐，一共需要多少钱？'),'sample','ghost12');
+  action(c,'试听中文题干',()=>say13('每罐丹青泡椒九元，买两罐，一共需要多少钱？'),'sample','ghost12');
   add(c,'p','sub12','').id='speech13';
   const voices=window.speechSynthesis?.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang))||[];
   add(c,'p','sub12',voices.length?'检测到 '+voices.length+' 个中文语音。':'浏览器暂未列出中文语音，可点击试听。');
 }
 const stock13=[
-  ['丹青泡椒','罐',18,'danqing-pickled-pepper'],['凤凰姜糖','袋',9,'fenghuang-ginger-candy'],
+  ['丹青泡椒','罐',9,'danqing-pickled-pepper'],['凤凰姜糖','袋',18,'fenghuang-ginger-candy'],
   ['湘西糍粑','个',2,'xiangxi-ciba'],['永顺莓茶','盒',25,'xiangxi-tea'],['猕猴桃果粒饮料','瓶',6,'xiangxi-kiwifruit']
 ].map(([name,u,p,photo])=>({name,u,p,img:'assets/products/'+photo+'.webp'}));
 stock13[4].name='湘西猕猴桃果粒饮料';
@@ -29,7 +29,7 @@ function observation(){
   goRoom('商品观察站');
   const l=getLesson('observation');
   const choices=[
-    [goods('丹青泡椒','罐',18,3,'total'),0,'每罐净含量 500 克，标价每罐 18 元。买 3 罐时，哪两条信息决定总价？',['每罐 18 元、买 3 罐','每罐 500 克、买 3 罐','每罐 500 克、每罐 18 元'],'净含量表示每罐里面有多重，结账看每罐售价。'],
+    [goods('丹青泡椒','罐',9,3,'total'),0,'每罐净含量 500 克，标价每罐 9 元。买 3 罐时，哪两条信息决定总价？',['每罐 9 元、买 3 罐','每罐 500 克、买 3 罐','每罐 500 克、每罐 9 元'],'净含量表示每罐里面有多重，结账看每罐售价。'],
     [goods('袋装湘西糍粑','袋',12,2,'quantity'),2,'每袋装 6 个，整袋卖 12 元。24 元正好能买几袋？',['2 袋','12 袋','4 袋'],'先按“袋”计价。24 ÷ 12 ＝ 2（袋），再想想一共多少个。'],
     [goods('散装湘西糍粑','个',2,6,'unit'),2,'同一袋 6 个糍粑共 12 元，平均每个多少钱？',['每个 2 元','每个 12 元','每个 6 元'],'一袋的钱平均分到 6 个糍粑上。'],
     [goods('猕猴桃','千克',10,3,'total'),null,'散装猕猴桃每千克 10 元。秤上有 3 千克，共 12 个。按质量付多少钱？',['30 元','120 元','36 元'],'每千克的价钱要和千克数对应。']
@@ -45,12 +45,12 @@ function observation(){
   add(left,'small','eyebrow','模拟商品标签　·　'+(l.current+1)+' / 4');
   if(idx!==null)photo13(left,stock13[idx]);else add(left,'div','scale13','🥝　3 千克');
   add(left,'h3','',q.product);
-  const tags=[['售价 18 元 / 罐','净含量 500 克'],['售价 12 元 / 袋','内装 6 个'],['整袋 12 元','6 个 / 袋'],['每千克 10 元','3 千克 · 12 个']][l.current];
-  const row=add(left,'div','answerRow');
+  const tags=[['售价 9 元 / 罐','净含量 500 克'],['售价 12 元 / 袋','内装 6 个'],['整袋 12 元','6 个 / 袋'],['每千克 10 元','3 千克 · 12 个']][l.current];
+  const row=add(left,'div','answerRow');inspect14(left,left.querySelector('img')||left.querySelector('.scale13'),tags);
   for(const label of tags)add(row,'b','label13',label);
   if(idx===2){
     const wrap=add(left,'div','pack13');
-    action(left,'拆开看一看',()=>{wrap.replaceChildren();for(let j=1;j<=6;j++)add(wrap,'span','',j)},'unpack','ghost12');
+    action(left,'拆开看一看',()=>{wrap.replaceChildren();for(let j=1;j<=6;j++)add(wrap,'span','',j).style.animationDelay=(j*65)+'ms'},'unpack','ghost12');
   }
   add(right,'h3','',text);listen13(right,text);
   const msg=add(right,'p',''),options=add(right,'div','');
@@ -141,7 +141,7 @@ function giftRoom(){
   });
   function draw(){
     fields.forEach(({minus,n,plus},i)=>{minus.disabled=!a.qty[i];plus.disabled=a.qty[i]===25;n.textContent=a.qty[i]});
-    bill.replaceChildren();
+    bill.replaceChildren();basket14(bill,a);
     add(bill,'small','eyebrow','采购单　'+(l.current?'二':'一')+'　·　'+variety(a.qty)+' 种');
     if(l.current)add(bill,'p','sub12','方案一　'+listGift(l.plans[0].qty)+'，共 '+l.plans[0].total+' 元。');
     if(!variety(a.qty))add(bill,'p','sub12','点商品旁的 ＋ 选购。先独立算小计，再填合计和剩余的钱。');
@@ -169,7 +169,7 @@ function compareGifts(l){
   const split=add(bodyLesson,'div','split12');
   l.plans.forEach((item,i)=>{
     const col=add(split,'section','receipt12');add(col,'small','eyebrow',i?'方案二 · 按新要求修订':'方案一 · 初次搭配');
-    add(col,'h3','',listGift(item.qty));add(col,'p','',item.qty.map((n,j)=>n?stock13[j].p+'×'+n:'').filter(Boolean).join(' + ')+' = '+item.total+' 元');
+    basket14(col,item);add(col,'h3','',listGift(item.qty));add(col,'p','',item.qty.map((n,j)=>n?stock13[j].p+'×'+n:'').filter(Boolean).join(' + ')+' = '+item.total+' 元');
     add(col,'b','','剩余 '+item.left+' 元　·　修改建议 '+item.logs.length+' 次');
   });
   const bottom=add(bodyLesson,'section','paper12 wide12');add(bottom,'p','',l.orders[1].text);
@@ -320,7 +320,7 @@ function reportRoom(){
   action(prompts,'导出本档案 CSV',()=>exportRows([{g:state.group,recs:all}]),'csv13','ghost12').disabled=!all.length;
   const handoff=add(bodyLesson,'section','paper12 wide12 transfer13');
   add(handoff,'h3','','带到另一台设备继续');
-  add(handoff,'p','sub12','将当前档案保存为进度文件，在另一台设备的第13版选择同一编号后读入。仅保存匿名进度，不含配音和图片。导入会先核对编号和版本。');
+  add(handoff,'p','sub12','将当前档案保存为进度文件，在另一台设备的第14版选择同一编号后读入。仅保存匿名进度，不含配音和图片。导入会先核对编号和版本。');
   action(handoff,'保存进度文件',saveFile13,'saveFile');
   const input=add(handoff,'input','');input.type='file';input.accept='.json';input.hidden=true;input.id='loadFile13';
   action(handoff,'读入进度文件',()=>input.click(),'loadFile','ghost12');
@@ -340,7 +340,7 @@ function reportRoom(){
         db=snapshot.data;state.served=new Set(db.served);state.sceneId=db.scene;saveRound();selectGroup(state.group);
         reportRoom();add(bodyLesson,'p','note12 right12','进度已读入，回首页继续。');
       },'applyFile');
-    }catch(e){message(msg,e.message.startsWith('请选择')?e.message:'无法读入。请使用本游戏保存的完整第13版进度文件。')}
+    }catch(e){message(msg,e.message.startsWith('请选择')?e.message:'无法读入。请使用本游戏保存的完整第13或14版进度文件。')}
     finally{input.value=''}
   };
 }
@@ -353,24 +353,24 @@ function fingerprint(s){
   return (h>>>0).toString(16);
 }
 function snapshot13(){
-  const obj={version:'湘西数学13',g:state.group,time:Date.now(),data:db};
+  const obj={version:'湘西数学14',g:state.group,time:Date.now(),data:db};
   return JSON.stringify({obj,check:fingerprint(JSON.stringify(obj))});
 }
 function saveFile13(){
   const url=URL.createObjectURL(new Blob([snapshot13()],{type:'application/json'})), link=add(document.body,'a','');
-  link.download='湘西超市13_'+state.group+'_'+Date.now()+'.json';link.href=url;link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  link.download='湘西超市14_'+state.group+'_'+Date.now()+'.json';link.href=url;link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 function parseProgress(raw){
   const fail=()=>{throw Error('无效的进度')};
   const {obj,check}=JSON.parse(raw,(key,v)=>{if(['__proto__','prototype','constructor'].includes(key))fail();return v});
-  if(obj.version!=='湘西数学13'||!(/^[A-G][1-4]?$/.test(obj.g))||check!==fingerprint(JSON.stringify(obj)))fail();
+  if(!['湘西数学13','湘西数学14'].includes(obj.version)||!(/^[A-G][1-4]?$/.test(obj.g))||check!==fingerprint(JSON.stringify(obj)))fail();
   if(obj.g!==state.group)throw Error('请选择 '+profileName(obj.g)+' 再导入。');
   const d=obj.data;
   if(!Object.hasOwn(SCENES,d.scene)||!Array.isArray(d.records)||d.serial!==d.records.length||!Array.isArray(d.seen)||!d.served.every(id=>GUESTS.some(g=>g.id===id)))fail();
   if(d.pending!==null&&!d.records.some(r=>r.id===d.pending&&!r.end&&r.step>=1&&r.step<=5))fail();
   for(const [i,r] of d.records.entries()){
     if(r.id!==i+1||!Object.hasOwn(kinds,r.kind)||!labels.includes(r.q.type)||!Number.isInteger(r.q.quantity)||r.q.quantity<1||!Number.isInteger(r.q.unitPrice)||r.q.unitPrice<1)fail();
-    if(r.q.image&&!QUESTION_BANK.questions.some(q=>q.image===r.q.image))fail();
+    if(r.q.image&&r.q.image!=='assets/yue/honey.webp'&&!QUESTION_BANK.questions.some(q=>q.image===r.q.image)&&!stock13.some(x=>x.img===r.q.image))fail();
     if(r.guestId&&!GUESTS.some(g=>g.id===r.guestId))fail();
     if(!Array.isArray(r.events)||r.events.some(e=>!titles[e.step]||e.issue&&!Object.hasOwn(issues,e.issue)))fail();
   }
@@ -378,6 +378,7 @@ function parseProgress(raw){
     if(k!==x.key||!Object.hasOwn(issues,x.issue)||!labels.includes(x.type)||!d.records[x.origin-1]||!(x.status>=0&&x.status<=4))fail();
   }
   if(d.lesson?.gift&&!d.lesson.gift.plans.every(p=>p.qty.length===5&&p.qty.every(n=>Number.isInteger(n)&&n>=0&&n<=25)))fail();
+  if(obj.version==='湘西数学13'&&d.lesson){d.lesson13=d.lesson;delete d.lesson}
   return obj;
 }
 $('report13').onclick=reportRoom;
@@ -386,4 +387,3 @@ $('observe13').onclick=observation;
 $('studio13').onclick=()=>studio();
 $('voice13').onclick=voiceRoom;
 selectGroup('A');
-
