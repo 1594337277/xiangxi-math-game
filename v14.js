@@ -1,65 +1,56 @@
 'use strict';
-const book=$('book14'),voices14={"welcome":"小导购员，辛苦啦！刚才遇到的小困难，我都记在这里了。点开一位客人的相框，再试试吧！","back":"欢迎回来！今天想先看看哪一位客人的委托呢？","empty":"暂时没有需要订正的委托。去超市接待一位新客人吧！","redo":"这次，从头接待这位客人吧。我在旁边陪着你。","challenge":"又来了一位客人。这次，试着自己解决吧！","correct":"这一处改对啦！现在，可以换一位客人试一试。","star":"太棒了！换了一位客人，你也会了！","stamp":"真棒！这份进步，我帮你收藏好啦！","s1":"哪句话告诉你每份多少钱？再看看客人问的是什么。","s2":"想一想，要求的是每份数、份数，还是总数呢？","s3":"再看一看算式，把结果放回题目里，能对得上吗？","s4":"客人问的是多少钱，还是买了多少件商品呢？","s5":"把你的想法讲给同桌听一听吧。","money":"付出去的钱里面，还有找回来的钱。实际花了多少呢？","segments":"一段表示什么？想一想，需要画几个一样长的线段呢？","reverse":"先找出总钱数。谁应该放在除号的前面呢？","target":"读一读最后一句话，客人想知道什么呢？","thanks":"这一笔我记下啦。","wu":"凤凰姜糖每袋十八元，我想买四袋，一共要付多少元？","zhang":"丹青泡椒每罐九元，我要买四罐，一共要付多少元？"};
+const book=$('book14'),voices14={welcome:'嗨，我是小月！点开客人的相框，咱们一起看看卡在哪一步。',back:'回来啦！今天想先看看哪位客人的委托？',empty:'这里暂时没有待练的委托。去超市看看吧！',correct:'这一步改对啦！',star:'换了位客人，你也能独立完成啦！',stamp:'进步已经收进成长收藏啦！'};
 const one14=(sel,root=document)=>root.querySelector(sel);
 const chapterNames=['','找量','判关系','计算','带单位','表达'];
 const art14=q=>q.product==="蜂蜜"?"assets/yue/honey.webp":q.image||stock13.find(x=>x.name===q.product)?.img||'assets/products/'+(/姜糖/.test(q.product)?'fenghuang-ginger-candy':/糍粑/.test(q.product)?'xiangxi-ciba':/猴桃/.test(q.product)?'xiangxi-kiwifruit':/泡椒/.test(q.product)?'danqing-pickled-pepper':'xiangxi-tea')+'.webp';
 const guest14=r=>GUESTS.find(x=>x.name===r.q.customer)||GUESTS.find(x=>x.id===r.guestId);
 function person14(host,fn){
- const actor=action(host,'',fn,'','actor14');
- actor.setAttribute('aria-label','小月，AI错题教练');
- actor.innerHTML='<span class="body14"><svg viewBox="910 132 307 764" aria-hidden="true"><defs><clipPath id="bodyCut"><path d="M910 476H970L1000 352L1045 301H1217V896H910Z"/></clipPath><clipPath id="faceCut"><path d="M910 132H1217V309H1109L1074 328L1046 309L1008 355L977 475H910Z"/></clipPath></defs><image href="assets/yue/guide.webp" preserveAspectRatio="none" width="1672" height="941" clip-path="url(#bodyCut)"/><g class="head14"><image href="assets/yue/guide.webp" preserveAspectRatio="none" width="1672" height="941" clip-path="url(#faceCut)"/><g class="blink14" fill="#edb17a" stroke="#52311f" stroke-width="3"><path d="M1053 255q12 6 24-4v-17h-24" stroke="none"/><path d="M1053 251q11 6 24-4" fill="none"/><path d="M1100 247q8 2 17-2v-19h-17" stroke="none"/><path d="M1100 242q8 6 18-2" fill="none"/></g><ellipse class="mouth14" cx="1095" cy="277" rx="9" ry="6" fill="#873b29"/></g><g class="hand14"><image href="assets/yue/guide.webp" preserveAspectRatio="none" width="1672" height="941" clip-path="polygon(1042px 368px,1130px 386px,1121px 429px,1148px 425px,1157px 476px,1090px 505px,1052px 480px,1020px 468px,1019px 429px,1031px 415px)"/></g></svg></span><b>小月 · AI错题教练</b>';
- const uid='cut'+(++uid14);
- actor.innerHTML=actor.innerHTML.replaceAll('bodyCut',uid+'b').replaceAll('faceCut',uid+'f');
+ const actor=action(host,'',fn,'','actor14'),id='yue15'+(++uid14);
+ actor.setAttribute('aria-label',host===one14('.ai-float')?'小月，翻开错题本':'小月，查看练习建议');
+ actor.innerHTML=`<span class="body14"><svg viewBox="943 150 263 734" aria-hidden="true"><defs><clipPath id="${id}"><path d="M993 250Q995 202 1025 180Q1040 157 1074 159Q1125 161 1141 208L1142 227L1136 230L1138 251L1130 277L1114 297L1116 308L1129 319Q1175 329 1171 386Q1187 446 1164 471L1155 479L1169 516L1161 520L1176 587L1194 658Q1179 670 1137 684L1124 791L1129 805L1136 832Q1140 850 1126 857L1080 875L1058 871L1044 862L1046 853L1010 861Q982 862 988 843L998 832L1021 822L1036 799L1026 686L966 659L988 567L999 520L991 516L1000 482Q976 468 977 435L987 380L1003 350L1048 317L1064 304L1061 298Q1040 293 1027 281L1014 299L992 348L978 379L968 414L976 461L965 448L963 460L954 451L952 439L963 411L975 361L993 311L985 305L992 280L976 297L969 288L988 264L971 267L975 255Z M1062 852L1089 810L1094 787L1091 690L1074 690L1069 790L1074 819Z" clip-rule="evenodd"/></clipPath></defs>
+ <image href="assets/yue/cast.png" width="1672" height="941" clip-path="url(#${id})"/>
+ <g class="blink15"><path fill="#edb579" d="M1056 250Q1067 227 1081 243L1081 254L1056 258ZM1106 238Q1111 222 1122 229L1127 243L1109 248Z"/>
+ <path d="M1058 249q11 7 22-3M1108 239q8 5 15-3" fill="none" stroke="#653c20" stroke-width="2.8" stroke-linecap="round"/></g>
+ <g class="mouth15"><path d="M1085 280Q1099 280 1107 273Q1102 294 1085 280Z" fill="#893d30"/><path d="M1091 283Q1096 280 1102 281Q1098 287 1091 283Z" fill="#ef9680"/></g>
+ </svg></span><b>小月 · AI错题教练</b>`;
  return actor
 }
-let uid14=0,waiting14,after14,spoken14='',talking14=null;
+let uid14=0,audio15,frame15;
 function hush14(){
- clearTimeout(after14);
- if(talking14){talking14.pause();talking14=null}
- document.querySelectorAll('.talking14').forEach(x=>x.classList.remove('talking14'))
+ if(audio15){audio15.pause();audio15=null}
+ cancelAnimationFrame(frame15);
+ document.querySelectorAll('.mouth15').forEach(m=>m.style.opacity=0)
 }
 window.hush14=hush14;
-function speak14(id,interrupt=false){
- if(!settings.voiceOn)return;
- if(interrupt)stopVoice();else hush14();
- if(!interrupt&&((currentAudio&&!currentAudio.paused&&!currentAudio.ended)||window.speechSynthesis?.speaking)){
-   after14=setTimeout(()=>speak14(id),270);return
+const clip15=k=>{try{return localStorage.getItem('yue.take.'+k)}catch{return null}};
+function speak14(k){
+ const src=clip15(k);if(!src||!book.open||!settings.voiceOn)return;
+ stopVoice();const a=audio15=new Audio(src),mouth=book.querySelector('.mouth15'),ctx=ensureAudioCtx();
+ if(ctx&&mouth){
+  const meter=ctx.createAnalyser();meter.fftSize=512;const b=new Uint8Array(512);
+  ctx.createMediaElementSource(a).connect(meter);meter.connect(ctx.destination);
+  const move=()=>{if(a!==audio15)return;meter.getByteTimeDomainData(b);
+   const v=Math.min(1,Math.sqrt(b.reduce((x,y)=>x+(y-128)**2,0)/512)/9);
+   mouth.style.opacity=v<.12?0:1;mouth.style.transform='scaleY('+(.15+.85*v)+')';frame15=requestAnimationFrame(move)};
+  move()
  }
- spoken14=id;
- const a=new Audio('assets/yue/'+id+'.wav');talking14=a;
- const actors=[...document.querySelectorAll('.actor14')];
- const end=()=>{if(a===talking14)hush14()};
- a.onplay=()=>actors.forEach(x=>x.classList.add('talking14'));
- a.onended=end;a.onerror=end;a.play().catch(end);
+ a.onended=a.onerror=()=>{if(a===audio15)hush14()};a.play().catch(a.onerror)
 }
-function rest14(){
- clearTimeout(waiting14);hush14();$('yueHelp').hidden=true;$('yueHelp').replaceChildren();
-}
-function watch14(r){
- const step=r.step;
- waiting14=setTimeout(()=>{
- if(task!==r||r.step!==step||!aiPanel.hidden||!$('yueHelp').hidden||step===5||book.open||r.readOnly)return;
- const h=$('yueHelp');h.hidden=false;
- action(h,'小月，给我一点提示',()=>{
- r.helpUsed=true;saveRound();assist14(r,null,['','先读最后一句，看看要解决什么问题。',hintOf[r.q.type],'先写算式，再把答案放回原题验一验。','圈出客人问的是钱数还是件数。'][step],true)
- },'hint14','small12')
- },32000)
-}
-function cue14(r,issue){
- return r.step===5?'s5':issue==='money'&&r.q.type==='quantity'?'s1':['money','segments','reverse','target'].includes(issue)?issue:'s'+r.step
-}
-function assist14(r,issue,hint,force=false){
- clearTimeout(waiting14);const h=$('yueHelp');h.hidden=false;h.replaceChildren();
- const id=cue14(r,issue),say=()=>speak14(id);
- const actor=person14(h,say);actor.title='重听提示';
- const b=add(h,'section','');add(b,'b','','小月的提示');add(b,'div','',hint);action(b,'听一听',say,'listenYue','plain');
- if(r.step!==5)feedback.textContent='';
- if(force||errors(r).filter(e=>e.step===r.step).length>1)say();
- h.scrollIntoView({block:'nearest'})
-}
-function branchHint14(r,issue,box){
- const e=errors(r).at(-1),actor=person14(box,()=>speak14(cue14(e,issue),true));actor.title='听一听小月的提示';box.prepend(actor,'小月提醒你　');box.classList.add('branchTip14');
- if(errors(r).filter(x=>x.step===e.step).length>1)speak14(cue14(e,issue))
+function recordings15(c){
+ add(c,'h3','','小月的错题本 · 本机录音');
+ add(c,'p','sub12','可选用已有的短录音。仅在这台设备的浏览器保存，不会上传。未配音的台词以文字显示。');
+ for(const [k,name] of Object.entries({welcome:'初次打开',back:'再次打开',empty:'暂无错题',correct:'订正完成',star:'独立完成',stamp:'成长收藏'})){
+ const row=add(c,'div','take15');add(row,'b','',name);add(row,'span','',voices14[k]);
+ const file=add(row,'input','');file.type='file';file.accept='audio/*';file.hidden=true;
+ const sel=action(row,clip15(k)?'更换录音':'选录音',()=>file.click(),'','ghost12');
+ const reset=action(row,'移除',()=>{localStorage.removeItem('yue.take.'+k);reset.hidden=true;sel.textContent='选录音'},'','ghost12');reset.hidden=!clip15(k);
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;try{
+ if(f.size>350000||!f.type.startsWith('audio/'))throw Error();
+ await ensureAudioCtx().decodeAudioData(await f.arrayBuffer());
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>resolve(r.result);r.readAsDataURL(f)});
+ localStorage.setItem('yue.take.'+k,data);sel.textContent='更换录音';reset.hidden=false
+ }catch{add(row,'small','','请选择小于350 KB的可播放录音，并检查本机空间。')}}
+ }
 }
 function fx14(stamp=false){
  if(!settings.voiceOn)return;
@@ -71,7 +62,7 @@ function fx14(stamp=false){
 const faceMap14=[[79,118,84],[286,127,96],[413,124,83],[328,115,94],[88,169,83],[181,100,87],[246,136,99],[191,156,77],[421,120,78],[84,157,69],[437,182,55],[194,112,62],[124,89,140],[241,123,130],[360,75,140]];
 function portrait14(host,r){
  const g=guest14(r),f=add(host,'div','guest14');
- if(!g){const p=add(f,'img','');p.src=art14(r.q);p.alt=r.q.product;return}
+ if(!g){f.classList.add('product15');const p=add(f,'img','');p.src=art14(r.q);p.alt=r.q.product;return}
  const [x,y,w]=faceMap14[GUESTS.indexOf(g)];
  const im=add(f,'img','');im.alt=g.name;im.src=SCENES[g.sceneId].image;
  Object.assign(im.style,{width:50000/w+'%',left:(.5-x/w)*100+'%',top:(.40-y/(1.25*w))*100+'%'})
@@ -124,8 +115,8 @@ function openBook14(source=false,notice='',clip=''){
  if(list.length){db.welcomed=true;saveRound()}
  const quote=add(side,'div','quote14',notice||(list.length?voices14[voice]:bookState.archive?'完成迁移检验，委托就会收藏在这里。':voices14.empty));
  const replay=()=>speak14(voice,true);
- person14(side,replay);
- const ctrls=add(side,'div','voice14');
+ const actor=person14(side,()=>{if(clip15(voice))replay();else one14('[data-action=moreHint]',book)?.click()});
+ const ctrls=add(side,'div','voice14');ctrls.hidden=!clip15(voice)||!settings.voiceOn;
  action(ctrls,'重听',replay,'again14','');action(ctrls,'停止',stopVoice,'stop14','');
  const spread=add(stage,'div','spread14');
  if(!list.length){
@@ -136,7 +127,7 @@ function openBook14(source=false,notice='',clip=''){
  if(per===2){const pic=add(spread,'article','folio14 blank14');const im=add(pic,'img','');im.src='assets/start-onboard-four-guides-v1.webp';im.alt='四位小导购员';add(pic,'h3','','用心接待，讲清每一笔账。')}
  }else{
  const shown=list.slice(page*per,page*per+per);
- for(const r of shown)card14(spread,r,source===r);
+ for(const r of shown)card14(spread,r,source===r,per===2&&shown.length===1);
  if(per===2&&shown.length===1)sideNote14(spread,shown[0]);
  }
  const foot=add(book,'div','bookfoot14');
@@ -151,7 +142,7 @@ function openBook14(source=false,notice='',clip=''){
  }
  book.scrollTop=0;
  if(source)fx14(true);
- if((fresh||clip)&&!(bookState.archive&&!list.length))speak14(voice,true)
+ if((fresh&&!source||clip)&&!(bookState.archive&&!list.length))speak14(voice,true)
 }
 function flip14(dir){
  const old=one14('.spread14',book),half=dir===1?old.lastElementChild:old.firstElementChild;
@@ -162,17 +153,91 @@ function flip14(dir){
  one14('.spread14',book).append(leaf);leaf.onanimationend=e=>{if(e.target===leaf)leaf.remove()}
  }
 }
-function sideNote14(spread,r){
- const s=add(spread,'article','folio14 notes14');add(s,'h3','','小月的练习建议');
- const keys=skillsFor(r);
- for(const skill of keys.slice(0,3)){
- const q=add(s,'div','tip14');add(q,'b','',chapterNames[skill.step]+' · '+issues[skill.issue][0]);add(q,'p','',hintDetail14(r,errors(r).find(e=>e.issue===skill.issue)))
+function model15(host,r,e){
+ const q=r.q,n=q.quantity,p=q.unitPrice,t=n*p,u=q.unit,T=q.type==='total',U=q.type==='unit',N=q.type==='quantity';
+ if(e.step===5){add(host,'div','cue15','我知道……，要求……。我这样算，是因为……。所以……');return}
+ if(e.issue==='money'&&(q.paid||r.kind==='read'&&q.product==='凤凰姜糖'||r.kind==='ticket'&&q.product==='猕猴桃')){
+ const left=q.paid||(r.kind==='read'?60:346);
+ add(host,'div','cue15',r.kind==='ticket'?'346 − 54 − 12 − 180 ＝ □（元）':left+' − '+(left-t)+' ＝ □（元）');return
  }
- const section=add(s,'div','track');
- phases.forEach((p,i)=>{const m=keys.find(k=>k.status<4);add(section,'span',!m||i<m.phase?'passed':i===m.phase?'now':'',p)});
- if(!archived14(r))action(s,'接待同类客人 →',()=>start14(r,'challenge'),'similarSide','go14')
+ if(e.step===4){
+  const cells=add(host,'div','fields15');
+  for(const [label,txt,here] of [['单价',p+'元／'+u,U],['数量',n+u,N],['总价',t+'元',T]]){
+   const col=add(cells,'div',here?'em15':'');add(col,'span','',label);add(col,'b','',txt)
+  }
+  return
+ }
+ if(N){
+  const budget=add(host,'div','pieces15');let drawn=0;
+  const show=()=>{budget.replaceChildren();add(budget,'b','',t+'元里面有几个'+p+'元？');
+   const line=add(budget,'div','bar15');
+   for(let i=0;i<drawn;i++){const seg=add(line,'span','',p+'元');seg.style.flex='1'}
+   if(drawn<n){const rest=add(line,'span','rest15',drawn===0?'共'+t+'元':(n-drawn)*p+'元');rest.style.flex=String(n-drawn)}
+   action(budget,drawn<n?'再分出'+p+'元':'重新分一分',()=>{drawn=drawn===n?0:drawn+1;show()},'divide','guideBtn15')
+  };show()
+ }else{
+  const box=add(host,'div','pieces15');
+  add(box,'b','',U?t+'元平均分成'+n+'份':'每'+u+p+'元，共'+n+u);
+  const line=add(box,'div','bar15');for(let i=0;i<n;i++)add(line,'span','',U?'？':p+'元');
+  add(box,'small','',U?'一段表示一'+u+'的价钱':'合起来一共多少元？')
+ }
 }
-function card14(spread,r,stamp){
+function advice15(host,r,e,open=false){
+ const tips=guide15(r,e);host.replaceChildren();
+ const desc=book.querySelector('[data-record="'+r.id+'"] .cardDetails14>span');
+ function highlight(on){
+   if(!desc)return;
+   desc.replaceChildren();
+   for(const part of fullText14(r).split(/(\d+\s*(?:元|袋|包|千克|罐|盒|瓶|个))/g)){
+     if(on&&/^\d/.test(part))add(desc,'mark','focus15',part);
+     else desc.append(part)
+   }
+ }
+ highlight(false);
+ const lead=add(host,'div','why14',tips[0]);
+ const detail=add(host,'div','more15');detail.hidden=true;
+ const btn=action(host,'看下一步 ›',()=>{
+  detail.hidden=!detail.hidden;highlight(!detail.hidden);btn.setAttribute('aria-expanded',String(!detail.hidden));btn.textContent=detail.hidden?'看下一步 ›':'收起提示';
+  if(!detail.hidden){
+    if(!detail.childElementCount){add(detail,'p','',tips[1]);model15(detail,r,e)}
+    if(detail.getBoundingClientRect().bottom>innerHeight-25)detail.scrollIntoView({block:'nearest'})
+  }
+ },'moreHint','guideBtn15');btn.setAttribute('aria-expanded','false');
+ if(open)btn.click()
+}
+function sideNote14(spread,r){
+ const s=add(spread,'article','folio14 notes14');add(s,'h3','','小月陪你想一想');
+ const notes=add(s,'div','coaching15');
+ const keys=skillsFor(r),section=add(s,'div','track');
+ phases.forEach((p,i)=>{const m=keys.find(k=>k.status<4);add(section,'span',!m||i<m.phase?'passed':i===m.phase?'now':'',p)});
+ const e=spread.firstElementChild.selected15;advice15(notes,r,e)
+}
+function errorList15(page,r){
+ const list=add(page,'div','wrong14'),distinct=new Map();
+ for(const e of errors(r)){
+  const key=e.step+'_'+e.issue+'_'+e.choice;
+  if(!distinct.has(key))distinct.set(key,[]);
+  distinct.get(key).push(e)
+ }
+ const entries=[...distinct.values()].sort((a,b)=>a[0].step-b[0].step);
+ let pos=0;
+ function show(){
+  list.replaceChildren();const group=entries[pos],e=group[0];page.selected15=e;
+  const entry=add(list,'div','entry15');
+  const line=add(entry,'div','row15');
+  add(line,'b','','第'+e.step+'步 · '+label15(r,e));
+  if(entries.length>1)action(line,(pos+1)+' / '+entries.length+'　下一处 ›',()=>{pos=(pos+1)%entries.length;show()},'nextError','guideBtn15');
+  add(entry,'p','choice14',(e.step===5?'听评记录　':'当时作答　')+e.choice+(group.length>1?'（'+group.length+'次）':''));
+  if(page.dataset.pair==='only'){
+   add(entry,'p','why14','看看右页，想一想再点相框订正。');
+   const host=page.parentElement.querySelector('.coaching15');
+   if(host)advice15(host,r,e)
+  }else advice15(add(entry,'section','inline15'),r,e)
+ }
+ show()
+}
+
+function card14(spread,r,stamp,only){
  const page=add(spread,'article','folio14');page.dataset.record=r.id;
  const title=add(page,'div','folioHead14');
  add(title,'h3','',(r.q.customer||kinds[r.kind])+'的委托');
@@ -185,17 +250,86 @@ function card14(spread,r,stamp){
  const err=errors(r).some(e=>e.step===i),tried=r.events.some(e=>e.step===i);
  add(bar,'span',err?'bad14':tried?'ok14':'',(err?'! ':tried?'✓ ':'')+chapterNames[i])
  }
- const issuesList=add(page,'div','wrong14');const seen=new Set();
- for(const e of errors(r)){
- if(seen.has(e.issue))continue;seen.add(e.issue);
- const entry=add(issuesList,'div','');
- add(entry,'b','','第'+e.step+'步 · '+(e.issue==='money'&&r.q.paid&&r.q.type==='quantity'?'剩余金额':e.issue==='money'&&r.kind==='ticket'?'商品小计':issues[e.issue][0]));
- add(entry,'p','choice14',(e.step===5?'听评记录　':'当时作答　')+e.choice);
- add(entry,'p','why14',hintDetail14(r,e))
- }
+ page.dataset.pair=only?'only':'many';
+ errorList15(page,r);
  const actions=add(page,'div','bookActions14');
  action(actions,'重做一遍',()=>start14(r,'redo'),'redo','paperBtn14');
  action(actions,archived14(r)?'再练同类':'挑战同类',()=>start14(r,'challenge'),'challenge','go14')
+}
+
+// 每位固定顾客都有自己的提问。变式按当前题干和学生实际作答重建提示。
+const prompts15={
+ T01:['吴奶奶买的4袋姜糖，每袋的价钱一样吗？','一袋18元。把4袋的价钱合起来，就是几个18元？'],
+ Q02:['石爷爷要买几盒毛尖，题目里已经说了吗？','从350元里每拿出70元，就能买一盒。可以拿几次？'],
+ U02:['林阿姨说的240元，是一盒茶的钱，还是3盒茶的钱？','把240元平均分给3盒黄金茶。一份表示几盒茶的价钱？'],
+ T02:['9元是张伯伯买一罐泡椒的钱，还是4罐的钱？','每放一罐进购物篮，账单就多9元。放4罐要记几次9元？'],
+ Q04:['小满每买一罐莓茶，要从300元中拿出多少钱？','每60元买一罐，把300元按60元一份分，能分几份？'],
+ U04:['陈叔叔拿的4袋米粉一共48元。价签上写的是一袋还是四袋的价钱？','把48元平均分成4份，一份就是一袋米粉的价钱。'],
+ Q01:['刘奶奶有100元。拿出25元，能买几袋牛肉干？','圈出每个25元。能圈出几个，就能买几袋牛肉干。'],
+ T03:['周老师买2包百合干片，48元只够付几包？','两包的价钱一样。把两个48元合起来，可以怎样列式？'],
+ U05:['阿哲哥哥的60元买了几袋果脯？','把3袋果脯排成一行，把60元平均分到每袋下面。每份是多少钱？'],
+ T05:['小雨姐姐买了2盒酸鱼。45元对应几盒？','第一盒45元，第二盒也是45元。两盒的钱合起来是多少？'],
+ Q03:['乐乐准备的240元能分成几个80元？','买一盒黄金茶用去80元。能这样买几次，就可以买几盒。'],
+ U06:['王叔叔说3盒血粑鸭共144元。“共”说的是哪一笔钱？','三盒价钱相同，把144元平均分成3份，就能补上每盒的价签。'],
+ T07:['唐阿姨要核对小票的金额。45元是单价还是整行的金额？','小票上有3盒酸鱼，每盒45元。金额栏里该合计几个45元？'],
+ Q07:['小航有120元。每买一袋果脯，要拿出多少元？','每20元换一袋果脯。数一数120元里有几个20元。'],
+ U07:['游客叔叔的192元买了4盒血粑鸭。一盒的价格知道吗？','把小票上的192元平均分成4份，一份就是一盒的价钱。']
+};
+function guide15(r,e){
+ const q=r.q,u=q.unit,p=q.unitPrice,n=q.quantity,t=p*n,T=q.type==='total',U=q.type==='unit',N=q.type==='quantity',c=String(e.choice),k=e.issue;
+ const who=q.customer||'客人',one='每'+u+p+'元',qty=n+u,amt=t+'元';
+ const need=T?'一共要付多少元':U?'每'+u+'多少元':'能买几'+u;
+ const known=T?one+'，买'+qty:U?qty+'共花了'+amt:one+'，一共可用'+amt;
+ const orig=QUESTIONS[q.id],same=orig&&orig.text===q.text&&orig.unitPrice===p&&orig.quantity===n;
+ const [focus,reason]=same&&prompts15[q.id]||[who+'想知道'+need+'，题中已经知道哪两个量？',T?'一'+u+'是'+p+'元，合起来是几个'+p+'元？':U?'将'+amt+'平均分成'+n+'份，一份是多少钱？':'每'+p+'元买一'+u+'，'+amt+'里有几个'+p+'元？'];
+ const check=T?'用算出的总价除以'+n+'，能还原每'+u+p+'元吗？':U?'把每'+u+'的价钱乘'+n+'，能得到'+amt+'吗？':'用每'+u+p+'元乘你算出的数量，能得到'+amt+'吗？';
+ const model=T?'单价 × 数量 ＝ 总价':U?'总价 ÷ 数量 ＝ 单价':'总价 ÷ 单价 ＝ 数量';
+ const fields=T?'单价和数量':U?'总价和数量':'总价和单价';
+ const title=T?'总价':U?'单价':'数量';
+ const explain=T?'要把相同的价钱合起来。':U?'要把总价按件数平均分。':'要看总价里有几个这样的单价。';
+ if(e.step===5){
+  const hint={given:'你可以从“我知道'+known+'”说起。',relation:'先说“我要求的是'+title+'”，再说应该用哪两个量。',reason:reason,reply:'请用“'+(T?'一共要付___元':U?'每'+u+'___元':'可以买___'+u)+'”回答'+who+'。'};
+  return [hint[k]||focus,'再讲给同伴或老师听，请对方确认有没有讲清楚。']
+ }
+ if(c.startsWith('追问'))return [e.step===4?'小票中，'+need+'应该填在哪一栏？':e.step===1?'把刚才提到的数放回题目，看看它说的是一份、几份，还是合起来的钱。':focus,reason];
+ if(r.kind==='observation'&&e.hint)return [e.hint,reason];
+ if(c.includes(' → '))return ['“'+c.split(' → ')[0]+'”说的是哪种信息？',e.hint||focus];
+ if(k==='money'&&r.kind==='ticket')return ['346元是四种商品的合计。猕猴桃这一行的金额怎么找？','先从合计里依次减掉姜糖、糍粑和茶叶的小计，再看剩下的钱能买几千克。'];
+ if(k==='money'&&q.paid&&N)return ['原有的'+q.paid+'元都能用来买'+q.product+'吗？','先扣掉已经用去的'+q.change+'元。剩下的钱才是买'+q.product+'的总价。'];
+ if(k==='money'&&(q.paid&&U||r.kind==='read'&&/找回/.test(q.text)))return ['付给营业员的钱都花掉了吗？','从付出的钱里减去找回的钱，再把实付的钱平均分成'+n+'份。'];
+ if(k==='target')return ['你选的是'+c.replace(/^所求量(?:选了)?\s*/,'')+'。再读问句，'+who+'想知道'+need+'。',known+'。要补的是小票上的'+title+'。'];
+ if(/货架|库存/.test(c))return ['“'+c+'”说的是货架上的存货。'+who+'要把它们全买走吗？',N?one+'，要从'+amt+'里算出能买几'+u+'。':'找一找，'+who+'实际买的是几'+u+'？'+qty+'才是这笔订单的数量。'];
+ if(k==='price')return [U?'每'+u+'多少钱正是要找的量，可以直接把它当条件吗？':'你选了“'+c+'”。请核对'+who+'说的每'+u+'标价。',U?known+'。要从总价和数量中求单价。':'原题说“'+one+'”。这个数只表示一'+u+'的价钱。'];
+ if(k==='count')return [N?'“'+c+'”把要算的数量当成了已知条件。原题说买了几'+u+'吗？':'你选了“'+c+'”。'+who+'实际买了几'+u+'？',N?known+'。几'+u+'需要算出来。':'数量要和委托里的“'+qty+'”对应。'];
+ if(k==='money'&&U&&c.startsWith('带了'))return ['“'+c+'”是题里说的吗？请找到'+who+'买'+qty+q.product+'一共花的钱。',qty+q.product+'一共'+amt+'。要求每'+u+'的价钱，要平均分成几份？'];
+ if(k==='money')return [T?'“'+c+'”能决定商品的总价吗？':'这笔委托里有“'+c+'”这个条件吗？请回原题核对。',T?'只要知道'+known+'，就能算出应付的钱。':U?'“'+amt+'”是'+qty+q.product+'合起来的钱。':known+'。要用这两条信息求数量。'];
+ if(k==='other')return ['去掉“'+c+'”，还能回答'+who+'的问题吗？','解决这份委托要找的是'+fields+'。'+known+'。'];
+ if(k==='segments')return [N?'图上的一段表示一'+u+'的价钱。整条线段的钱分完了吗？':'你'+c+'。一段代表一'+u+'，要画的段数应和哪个数相同？',reason];
+ if(k==='structure')return ['把小票上的单价和数量分别遮住，想想每次少了什么。','求一份的价钱要除以数量，求有几份要除以单价。'];
+ if(k==='swapped')return [U?'你选的关系求的是几'+u+'。'+who+'想知道几'+u+'，还是每'+u+'多少钱？':'你选的关系求的是每'+u+'的价钱。题里已经给了这个数吗？',reason];
+ if(['inverseN','inverseP','forward'].includes(k))return [T?'你选的关系要先知道总价。总价在题里已经给出了吗？':'你选的乘法求的是总价。题中已经给出了'+amt+'，现在还缺什么？',reason];
+ if(k==='op')return ['你列了“'+c+'”。把符号和刚才选对的数量关系对照一下。',explain+reason];
+ if(k==='reverse')return ['你把除法的两个数交换了。要分的是哪一笔钱？','先写总价'+amt+'。'+reason];
+ if(k==='operand')return ['看看“'+c+'”里的两个数，分别能在题目中找到依据吗？','要用'+fields+'，也就是'+known+'。'];
+ if(k==='arithmetic'){
+ const v=Number(c.split(/[=＝]/).pop().replace(/[^0-9]/g,''));
+ return ['数量关系找对了。把刚才算出的'+(v>0?v+(N?u:'元'):'数')+'放回题目检验一下。',check]
+ }
+ if(k==='verify')return ['回验时，要用刚得到的结果还原题中已知的数。',check];
+ if(k==='package')return ['再看“'+q.product+'”的价签，按“'+c+'”卖吗？','每'+u+'标一个价，数量也要按“'+u+'”来数。'];
+ if(k==='meaning'||k==='currency')return [c.includes('含义')?'想一想，算出的数应该填在小票的哪一栏？':N?'题目问几'+u+'，要用钱的单位还是商品的单位？':'客人问的是价钱，能用“'+c+'”表示吗？',N?'要回答能买几'+u+'，数量的单位是“'+u+'”。':(U?'每'+u+'的价钱':'这笔购物的总价')+'要用“元”表示。'];
+ return [focus,model+'。'+reason]
+}
+function skillTip15(s){
+ const r=record(s.lastMistake)||record(s.origin),e=r&&errors(r).findLast(x=>x.issue===s.issue);
+ return e?guide15(r,e)[0]:issues[s.issue][1]
+}
+function label15(r,e){
+ if(e.issue==='money'&&r.kind==='ticket')return '商品小计';
+ if(e.issue==='money'&&r.q.paid&&r.q.type==='quantity')return '剩余金额';
+ if(e.issue==='money'&&String(e.choice).startsWith('带了'))return '辨认题中的金额';
+ if(e.issue==='other'&&String(e.choice).includes('货架'))return '区分库存和购买量';
+ return issues[e.issue][0]
 }
 
 
@@ -250,35 +384,20 @@ function finish14(r){
   sound=s.status===4?'stamp':'star'
  }else{
   if(s.status!==4){s.status=1;s.phase=0;s.streak=0}
-  msg='已在提示后完成。再换一位客人，试试独立作答。';sound=''
+  msg='已经订正完成。再换一位客人，试试独立作答。';sound=''
  }
  s.last=r.id;
  }else{
  src.fixed=true;
- if(r.kind==='redo'&&r.clean){src.redone=true;msg='原题五步独立完成！现在试试新的委托。';sound=''}
+ if(r.kind==='redo'&&r.clean){src.redone=true;msg='原题五步独立完成！现在试试新的委托。';sound='correct'}
  for(const x of skillsFor(src))if(x.status===0)x.status=1
  }
  saveRound();closeGuest();refreshScene();openBook14(src,msg,sound)
 }
-function hintDetail14(r,e){
- const q=r.q,p=q.unitPrice,n=q.quantity,u=q.unit,t=p*n;
- if(e.issue==='money'&&q.type==='quantity'&&q.paid)return '从带来的'+q.paid+'元中减去已经花掉的'+q.change+'元，剩下的钱才能买'+q.product+'。';
- if(e.issue==='money'&&r.kind==='ticket')return '从小票合计中依次减去另外三种商品的小计，先求出猕猴桃的总价。';
- if(e.step===5)return '请对照听评记录再说一遍，由同伴或老师复核。';
- if(e.issue==='currency'||e.issue==='package')return q.type==='quantity'?'客人问买了多少'+u+'，结果表示数量，单位是“'+u+'”。':'客人问的是价钱，用“元”作单位。';
- if(e.issue==='target')return '题目要求'+TYPE_NAMES[q.type]+'，请看问句里的“'+asked(q)+'”。';
- if(e.issue==='reverse')return '除法顺序反了。先写总价，再除以'+(q.type==='unit'?'数量。':'单价。');
- if(e.issue==='arithmetic')return '数量关系正确，计算结果需要再核对。';
- if(e.issue==='segments')return '一段对应一份，分段数要和商品数量相同。';
- if(e.issue==='swapped'||e.issue==='forward'||e.issue.startsWith('inverse'))return '要求'+TYPE_NAMES[q.type]+'。'+hintOf[q.type];
- if(['price','count','money','other'].includes(e.issue)&&q.customer&&!q.paid)return (q.type==='total'?'这里要用每'+u+p+'元和购买的'+n+u+'。':q.type==='unit'?'这里要用实际总价'+t+'元和购买的'+n+u+'。':'每'+u+p+'元是单价，'+t+'元是实际总价。');
- return e.hint||predict(q,e.issue)
-}
 function intro14(r){
  const title=r.kind==='fix'?'只订正标红的步骤':r.kind==='redo'?'从头完成五步接待':phases[r.phase]+' · 独立完成';
  $('route').textContent=title+'　·　'+record(r.bookSource).q.product;
- const id=r.kind==='fix'?cue14(r,errors(record(r.bookSource)).find(e=>e.step===r.step)?.issue):r.kind==='redo'?'redo':'challenge';
- speak14(id,true)
+
 }
 function inspect14(left,img,tags){
  const holder=add(left,'div','inspect14');
@@ -378,7 +497,7 @@ $('draw14').onclick=drawing14;$('gift13').onclick=giftMenu14;
 $('mybook').onclick=aiFloatBtn.onclick=$('reportBook').onclick=()=>openBook14();
 $('goPracticeBtn').onclick=()=>pending()?showTask(pending()):openBook14();
 const buddy14=person14(one14('.ai-float'),()=>openBook14());
-one14('.ai-float').prepend(buddy14);
+one14('.ai-float').prepend(buddy14);updateLanding();
 book.onclose=()=>{if(!book.open&&!task){stopVoice();if(bookState.home)home();else{refreshScene();if(state.served.size>=ROUND_TARGET&&!pending())doneOverlay.hidden=false}}};
 let portraitScreen14=innerWidth<810;
 window.addEventListener('resize',()=>{if(portraitScreen14!==(innerWidth<810)){portraitScreen14=innerWidth<810;if(book.open){bookState.page=0;openBook14()}}});

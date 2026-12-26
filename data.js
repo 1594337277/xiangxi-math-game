@@ -1,5 +1,5 @@
 const QUESTION_BANK={
-  "version": "14",
+  "version": "15",
   "notice": "湘西地域相关商品品类／课堂情境商品标签，价格为课堂模拟价",
   "questions": [
     {

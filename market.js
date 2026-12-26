@@ -18,6 +18,7 @@ function voiceRoom(){
   add(c,'p','sub12','').id='speech13';
   const voices=window.speechSynthesis?.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang))||[];
   add(c,'p','sub12',voices.length?'检测到 '+voices.length+' 个中文语音。':'浏览器暂未列出中文语音，可点击试听。');
+  recordings15(c);
 }
 const stock13=[
   ['丹青泡椒','罐',9,'danqing-pickled-pepper'],['凤凰姜糖','袋',18,'fenghuang-ginger-candy'],
@@ -307,7 +308,7 @@ function reportRoom(){
     const straight=attempts.filter(r=>r.clean&&r.kind!=='support'&&!r.barHelp);
     add(content,'p','','求'+TYPE_NAMES[t]+'　已完成 '+attempts.length+' 题次，未触发错误或额外提示 '+straight.length+' 题次。');
   }
-  for(const s of skills)add(content,'p',s.status===4?'hit':'miss',nameSkill(s)+'　'+stages[s.status]+'　'+(s.status===4?'换个商品讲一遍。':issues[s.issue][1]));
+  for(const s of skills)add(content,'p',s.status===4?'hit':'miss',nameSkill(s)+'　'+stages[s.status]+'　'+(s.status===4?'换个商品讲一遍。':skillTip15(s)));
   add(content,'h3','','我的伴手礼');
   const prev=db.giftHistory?.at(-1);
   if(prev){
@@ -320,7 +321,7 @@ function reportRoom(){
   action(prompts,'导出本档案 CSV',()=>exportRows([{g:state.group,recs:all}]),'csv13','ghost12').disabled=!all.length;
   const handoff=add(bodyLesson,'section','paper12 wide12 transfer13');
   add(handoff,'h3','','带到另一台设备继续');
-  add(handoff,'p','sub12','将当前档案保存为进度文件，在另一台设备的第14版选择同一编号后读入。仅保存匿名进度，不含配音和图片。导入会先核对编号和版本。');
+  add(handoff,'p','sub12','将当前档案保存为进度文件，在另一台设备的第15版选择同一编号后读入。仅保存匿名进度，不含配音和图片。导入会先核对编号和版本。');
   action(handoff,'保存进度文件',saveFile13,'saveFile');
   const input=add(handoff,'input','');input.type='file';input.accept='.json';input.hidden=true;input.id='loadFile13';
   action(handoff,'读入进度文件',()=>input.click(),'loadFile','ghost12');
@@ -340,7 +341,7 @@ function reportRoom(){
         db=snapshot.data;state.served=new Set(db.served);state.sceneId=db.scene;saveRound();selectGroup(state.group);
         reportRoom();add(bodyLesson,'p','note12 right12','进度已读入，回首页继续。');
       },'applyFile');
-    }catch(e){message(msg,e.message.startsWith('请选择')?e.message:'无法读入。请使用本游戏保存的完整第13或14版进度文件。')}
+    }catch(e){message(msg,e.message.startsWith('请选择')?e.message:'无法读入。请使用本游戏保存的完整第13、14或15版进度文件。')}
     finally{input.value=''}
   };
 }
@@ -353,7 +354,7 @@ function fingerprint(s){
   return (h>>>0).toString(16);
 }
 function snapshot13(){
-  const obj={version:'湘西数学14',g:state.group,time:Date.now(),data:db};
+  const obj={version:'湘西数学15',g:state.group,time:Date.now(),data:db};
   return JSON.stringify({obj,check:fingerprint(JSON.stringify(obj))});
 }
 function saveFile13(){
@@ -363,7 +364,7 @@ function saveFile13(){
 function parseProgress(raw){
   const fail=()=>{throw Error('无效的进度')};
   const {obj,check}=JSON.parse(raw,(key,v)=>{if(['__proto__','prototype','constructor'].includes(key))fail();return v});
-  if(!['湘西数学13','湘西数学14'].includes(obj.version)||!(/^[A-G][1-4]?$/.test(obj.g))||check!==fingerprint(JSON.stringify(obj)))fail();
+  if(!['湘西数学13','湘西数学14','湘西数学15'].includes(obj.version)||!(/^[A-G][1-4]?$/.test(obj.g))||check!==fingerprint(JSON.stringify(obj)))fail();
   if(obj.g!==state.group)throw Error('请选择 '+profileName(obj.g)+' 再导入。');
   const d=obj.data;
   if(!Object.hasOwn(SCENES,d.scene)||!Array.isArray(d.records)||d.serial!==d.records.length||!Array.isArray(d.seen)||!d.served.every(id=>GUESTS.some(g=>g.id===id)))fail();

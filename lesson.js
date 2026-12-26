@@ -10,7 +10,8 @@ function updateLanding(){
   $('classGroup').textContent=profileName(state.group);
   $('landingStatus').textContent=activeSkills().length?'待巩固 '+activeSkills().length+' 项':'已完成 '+db.records.filter(r=>r.end).length+' 题次';
   settings.deep=true;
-  $('mybook').textContent=(state.group.length>1?'我的':'本组')+'错题本'+(activeSkills().length?' · '+activeSkills().length:'');
+  const count15=typeof allCards14==='function'?allCards14().filter(r=>!archived14(r)).length:activeSkills().length;
+  $('mybook').textContent=(state.group.length>1?'我的':'本组')+'错题本'+(count15?' · '+count15:'');
   for(const b of document.querySelectorAll('.door')){
     const kind=b.dataset.room;
     b.querySelector('i').textContent=db.lesson?.[kind]?.finished?'✓':'›';
@@ -71,7 +72,7 @@ function finishActivity(r){
 }
 function trouble(r,step,choice,issue,box,tip){
   const text=tip||predict(r.q,issue);
-  recordEvent(r,step,choice,issue,text);message(box,text);playBad();branchHint14(r,issue,box);
+  recordEvent(r,step,choice,issue,text);markChoice15();
 }
 function relationIssue(q,t){
   return q.type==='total'?'forward':t!=='total'?'swapped':q.type==='unit'?'inverseP':'inverseN';
@@ -186,7 +187,7 @@ function rubric(){
     r.reviews??=[];r.reviews.push({by:who.value,missing:left});
     if(left.length){
       for(const k of left)incorrect(who.value+' · 需补充“'+rubricLabels[k]+'”',k);
-      return fb('再讲一次，补充'+left.map(k=>rubricLabels[k]).join('、')+'。','bad');
+      return;
     }
     advance(who.value+' · 四项已确认');
   },'submitReview');
@@ -399,7 +400,7 @@ function compare(node,three,l,all,get){
 // 看板按组计数，组内多人共用设备时不推算个人成绩。
 function groupSnapshot(g){
   if(g===state.group)return db;
-  const k='xx14.group.'+g;
+  const k='xx15.group.'+g;
   try{return memory[k]||JSON.parse(localStorage.getItem(k))||legacy14(g)||fresh()}catch{return fresh()}
 }
 function board(){
@@ -469,14 +470,14 @@ function reportText(data){
   const grid=[['小组','题次','任务','题目','所求量','首个需要修正的步骤','首次选择或回答','具体困难','反馈','修正次数','本次状态','图示操作','表达评价','关联记录','本题各步作答']];
   for(const {g,recs} of data)for(const r of recs){
     const first=errors(r)[0];
-    const outcome=r.returned?'已回访':r.suspended?'转入提示':!r.end?'未完成':!r.clean?'提示后完成':r.barHelp?'借图完成':r.kind==='support'?'提示题完成':r.phase===2?'迁移通过':'独立完成';
-    grid.push([g,r.id,phaseTitle(r),r.q.text,TYPE_NAMES[r.q.type],first?titles[first.step]:'',first?.choice||'',first?issues[first.issue][0]:'',first?.hint||'',errors(r).length,outcome,r.pieces===undefined?'':r.pieces+'份',r.assessor||'',r.root||r.origin||'',r.events.map(e=>titles[e.step]+' · '+e.choice).join(' / ')]);
+    const outcome=r.returned?'已回访':r.suspended?'转入提示':!r.end?'未完成':!r.clean?'订正后完成':r.barHelp?'借图完成':r.kind==='support'?'提示题完成':r.phase===2?'迁移通过':'独立完成';
+    grid.push([g,r.id,phaseTitle(r),r.q.text,TYPE_NAMES[r.q.type],first?titles[first.step]:'',first?.choice||'',first?label15(r,first):'',first?guide15(r,first)[0]:'',errors(r).length,outcome,r.pieces===undefined?'':r.pieces+'份',r.assessor||'',r.root||r.origin||'',r.events.map(e=>titles[e.step]+' · '+e.choice).join(' / ')]);
   }
   return '\uFEFF'+grid.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\r\n');
 }
 function exportRows(data){
   const link=document.createElement('a');
   const file=new Blob([reportText(data)],{type:'text/csv;charset=utf-8'});
-  link.href=URL.createObjectURL(file);link.download='乘法模型_第14版_'+(data.length===1?data[0].g:'七组')+'作答记录.csv';
+  link.href=URL.createObjectURL(file);link.download='乘法模型_第15版_'+(data.length===1?data[0].g:'七组')+'作答记录.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 }
