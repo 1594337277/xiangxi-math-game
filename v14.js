@@ -13,6 +13,9 @@ function person14(host,fn){
  <path d="M1058 249q11 7 22-3M1108 239q8 5 15-3" fill="none" stroke="#653c20" stroke-width="2.8" stroke-linecap="round"/></g>
  <g class="mouth15"><path d="M1085 280Q1099 280 1107 273Q1102 294 1085 280Z" fill="#893d30"/><path d="M1091 283Q1096 280 1102 281Q1098 287 1091 283Z" fill="#ef9680"/></g>
  </svg></span><b>小月 · AI错题教练</b>`;
+ const layer=actor.querySelector('.body14'),pic=layer.querySelector('image');
+ layer.style.visibility='hidden';
+ pic.addEventListener('load',()=>{layer.style.visibility='visible'},{once:true});
  return actor
 }
 let uid14=0,audio15,frame15;
