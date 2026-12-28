@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<base href="./v24/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>金牌导购员·湘西特产超市 · 第15版</title>
-<link rel="stylesheet" href="style.css?v=15">
+<title>金牌导购员·湘西特产超市 · 第24版</title>
+<link rel="stylesheet" href="style.css?v=24.0">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="v14.css?v=15">
-<link rel="preload" href="assets/yue/xiaoyue15.webp" as="image" fetchpriority="high"></head>
+<link rel="stylesheet" href="v14.css?v=24.0">
+<link rel="preload" href="assets/yue/xiaoyue15.webp" as="image" fetchpriority="high"><link rel="stylesheet" href="growth.css?v=24.0"><link rel="stylesheet" href="theme.css?v=24.0"><link rel="stylesheet" href="hub.css?v=24.0"></head>
 <body><div id="storageNote" role="alert" hidden></div>
 
 <!-- ============ 开始页（上岗页） ============ -->
 <section id="startScreen" class="screen start-screen">
-<div class="landing"><header class="mast"><h1>湘西特产超市</h1><button id="teachMenu" class="ghost">教师中心</button></header>
+<div class="landing"><header class="mast"><h1>湘西特产超市</h1><div class="menu19"><span id="padStamp"></span><button id="teachMenu" class="ghost">教师中心</button></div></header>
 <main class="welcome14">
 <div class="hero14"><img alt="四位金牌导购员在湘西特产超市等你" src="assets/start-onboard-four-guides-v1.webp"><div>金牌导购员，准备上岗！</div></div>
 <section class="launch"><h2>今天谁来接待客人？</h2>
@@ -36,7 +37,7 @@
 <p class="start-privacy">课堂模拟价 · 记录只保存在本机 · 表达由同伴或老师听评</p>
 </div></section>
 <dialog id="teacher14"><div class="roomTop"><h2>教师中心</h2><button class="ghost" onclick="this.closest('dialog').close()">关闭</button></div>
-<div class="tools14"><button id="board">教师学情看板</button><button id="studio13">生成生活情境</button><button id="voice13">朗读设置</button>
+<div class="tools14"><button id="board">本机累计练习记录</button><button id="studio13">生成生活情境</button><button id="voice13">朗读设置</button>
 <label>固定题目种子号 <input id="seedInput" type="text" inputmode="numeric"></label><small>同样的作答过程可以复现相同的变式。错题按本地规则诊断，换设备前请在学习报告中保存进度。</small></div></dialog>
 <dialog id="book14" aria-label="小月的导购成长手册"></dialog>
 <dialog id="room" aria-labelledby="roomTitle">
@@ -51,7 +52,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>金牌导购员·湘西特产超市</h1>
-      <p class="brand-sub">点击客人、听懂需求、用乘除法完成接待</p>
+      <p class="brand-sub" role="button" tabindex="0" id="role19">点击客人、听懂需求、用乘除法完成接待</p>
     </div>
     <div class="pills">
       <button type="button" id="voiceBtn" class="pill pill-btn" aria-pressed="true" title="角色语音 开/关">🔊 语音开</button>
@@ -61,7 +62,7 @@
     </div>
   </header>
 
-  <main class="stage" id="stage">
+  <div id="notice20" hidden></div><main class="stage" id="stage">
     <div class="hintbar" id="hintBar">点击客人头上的发光圆点，听听他们想买什么</div>
 
     <img class="scene-bg" id="sceneBg" alt="" aria-hidden="true">
@@ -149,10 +150,12 @@
 
   <!-- 一轮完成 -->
   <div id="doneOverlay" class="done-overlay" hidden>
-    <div class="done-card">
-      <h2>🎉 今日接待完成！</h2>
-      <p class="done-text">9 位客人都接待好啦，每一位都满意地离开了超市！打开成长卡看看还有哪些需要巩固。</p>
-      <button id="doneCoach" class="btn-primary">查看成长卡</button><button type="button" id="resetBtn" class="btn-primary">新一轮接待</button><button class="btn-continue" id="doneHome">换一组</button>
+    <div class="done-card finish21" role="dialog" aria-labelledby="finished21" aria-modal="true">
+      <div class="awardTeam21"></div>
+      <h2 id="finished21">全部接待完成！</h2>
+      <p class="done-text"></p>
+      <button id="special24" type="button" hidden>挑战神秘客人</button><div class="continue21"><button type="button" id="doneCoach">翻开错题本</button><button type="button" id="doneTrack21">查看成长足迹</button></div>
+      <div class="exit21"><button type="button" id="resetBtn">新一轮接待</button><button type="button" id="doneHome">换一组</button></div>
     </div>
   </div>
 
@@ -184,7 +187,7 @@
     <section class="ai-sec"><h3>我的学习进度</h3><div id="skills"></div></section>
     <section class="ai-sec"><h3>五步记录 · 各步出错题次</h3><div id="eBars" class="e-bars"></div><p id="focusText" class="focus-text"></p></section>
     <section class="ai-sec"><h3>成长卡 · 点开看每次选择</h3><div id="errList"></div></section>
-    <button type="button" id="resetDataBtn" class="ai-reset" title="仅清空本组第15版记录">🗑 清空本组记录</button>
+    <button type="button" id="resetDataBtn" class="ai-reset" title="仅清空本组第24版记录">🗑 清空本组记录</button>
   </div>
 </div>
 
@@ -197,15 +200,16 @@
   </div>
 </div>
 
-<script src="data.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="lesson.js?v=15"></script>
-<script src="market.js?v=15"></script>
-<script src="v14.js?v=15.2"></script>
+<script src="data.js?v=24.0"></script>
+<script src="app.js?v=24.0"></script>
+<script src="lesson.js?v=24.0"></script>
+<script src="market.js?v=24.0"></script>
+<script src="v14.js?v=24.0"></script>
+<script src="growth.js?v=24.0"></script>
 <script>
 // 读完首页后预热一楼入口，避免在学生选组时争用带宽。
 window.addEventListener('load',function(){
   const img=new Image();img.fetchPriority='low';img.src='assets/scene_hall.webp';
 },{once:true});
-</script></body>
+</script><script src="mentor.js?v=24.0"></script><div id="network19" hidden role="status"></div><script src="hub.js?v=24.0"></script></body>
 </html>
